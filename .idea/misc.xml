@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ExternalStorageConfigurationManager" enabled="true" />
+<<<<<<< HEAD
   <component name="NullableNotNullManager">
     <option name="myDefaultNullable" value="org.jetbrains.annotations.Nullable" />
     <option name="myDefaultNotNull" value="org.jetbrains.annotations.NotNull" />
@@ -38,5 +39,7 @@
       </value>
     </option>
   </component>
+=======
+>>>>>>> 6b77e64a00ff34030713cd41f23b97ddd9203701
   <component name="ProjectRootManager" version="2" project-jdk-name="17 (WSL)" project-jdk-type="JavaSDK" />
 </project>
