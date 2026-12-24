@@ -1,11 +1,45 @@
-.header{
-  position: sticky;
+.header {
+  position: relative;
   top: 0;
-  z-index: 15000;
+  z-index: 2;
 }
 
 .reddit-clone {
   display: flex;
   justify-content: center;
+  position: relative;
 }
 
+.left-side-panel-container {
+  height: auto;
+  padding: 10px;
+  margin: 10px 10px 0 0;
+  background-color: orange;
+
+  display: flex;
+  justify-content: left;
+}
+
+.app-sidenav-container {
+  position: absolute;
+  inset: 0;
+}
+
+.mat-sidenav {
+  width: 300px;
+}
+
+.navigation-list-item {
+  display: flex;
+}
+
+.navigation-list-item-icon {
+  padding-right: 10px;
+}
+
+.navigation-item-list-seperator {
+  padding: 10px;
+
+  border-top: orange solid 1px;
+  border-bottom: orange solid 1px;
+}

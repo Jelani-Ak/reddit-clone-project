@@ -10,6 +10,9 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { QuillModule } from 'ngx-quill';
 import { MatChipsModule } from '@angular/material/chips';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatListModule } from '@angular/material/list';
+import { MatExpansionModule } from '@angular/material/expansion';
 
 import { AppComponent } from './app.component';
 import { HomePageComponent } from './modules/home/pages/home-page/home-page.component';
@@ -31,6 +34,7 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { QuillEditorComponent } from './shared/quill-editor/quill-editor.component';
 import { RedditPostPageComponent } from './modules/home/pages/reddit-post-page/reddit-post-page.component';
 import { SubredditSidePanelComponent } from './shared/components/subreddit-side-panel/subreddit-side-panel.component';
+import { LeftSideBarComponent } from './shared/components/left-side-bar/left-side-bar.component';
 
 @NgModule({
   declarations: [
@@ -50,6 +54,7 @@ import { SubredditSidePanelComponent } from './shared/components/subreddit-side-
     QuillEditorComponent,
     RedditPostPageComponent,
     SubredditSidePanelComponent,
+    LeftSideBarComponent,
   ],
   imports: [
     BrowserModule,
@@ -68,6 +73,9 @@ import { SubredditSidePanelComponent } from './shared/components/subreddit-side-
     MatInputModule,
     QuillModule.forRoot(),
     MatChipsModule,
+    MatSidenavModule,
+    MatListModule,
+    MatExpansionModule
   ],
   providers: [],
   bootstrap: [AppComponent],

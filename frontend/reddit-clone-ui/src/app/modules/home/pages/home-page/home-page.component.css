@@ -17,6 +17,10 @@
   width: 650px;
 }
 
+.right-side {
+
+}
+
 .create-post {
   display: flex;
   align-items: center;

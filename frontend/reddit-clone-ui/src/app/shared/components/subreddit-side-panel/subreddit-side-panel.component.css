@@ -4,3 +4,7 @@
   padding: 10px;
   background-color: orange;
 }
+
+.side-panel:first-child {
+  margin-bottom: 10px;
+}

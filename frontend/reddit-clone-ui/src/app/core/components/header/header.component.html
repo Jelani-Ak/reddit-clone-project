@@ -1,12 +1,17 @@
 <div class="header-container">
   <div class="left-side center-alignment">
-    <p (click)="navigate('home')">header works!</p>
-    <app-followed-subreddits-button></app-followed-subreddits-button>
+    <button mat-icon-button (click)="snav.toggle()">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <p (click)="navigate('home')">Cloneit</p>
   </div>
+
   <div class="middle center-alignment">
     <app-search-button></app-search-button>
   </div>
+
   <div class="right-side center-alignment">
-    <app-profile-button></app-profile-button>
+    <app-profile-button class="profile-button-component"></app-profile-button>
   </div>
 </div>

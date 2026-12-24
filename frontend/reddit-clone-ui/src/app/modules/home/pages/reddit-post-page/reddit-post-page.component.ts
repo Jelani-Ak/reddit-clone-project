@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { RedditPostService } from 'app/core/services/reddit-post/reddit-post.service';
 import { RedditPost } from 'app/shared/models/reddit-post';
-import { map } from 'rxjs';
 
 @Component({
   selector: 'app-reddit-post-page',

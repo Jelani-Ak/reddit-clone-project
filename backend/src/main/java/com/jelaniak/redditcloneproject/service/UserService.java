@@ -5,19 +5,17 @@ import com.jelaniak.redditcloneproject.exception.user.AlreadyExistsException;
 import com.jelaniak.redditcloneproject.exception.user.UserNotFoundException;
 import com.jelaniak.redditcloneproject.model.User;
 import com.jelaniak.redditcloneproject.repository.UserRepository;
-import lombok.extern.slf4j.Slf4j;
 import org.bson.types.ObjectId;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
-import java.util.HashSet;
-
-@Slf4j
 @Service
 public class UserService {
 
+    private static final Logger log = LoggerFactory.getLogger(UserService.class);
     private final UserRepository userRepository;
     private final UtilityService utilityService;
     private final BCryptPasswordEncoder bCryptPasswordEncoder;
@@ -40,12 +38,12 @@ public class UserService {
     }
 
     public void signUp(SignUpRequestDTO registerRequest) throws AlreadyExistsException {
-        log.info(utilityService.getTimeNow() + "Creating new user, '" + registerRequest.username() + "'..");
+        log.info("{} Creating new user, '{}'..", utilityService.getTimeNow(), registerRequest.username());
 
         checkUsernameAndEmailExists(registerRequest);
         createUser(registerRequest);
 
-        log.info(utilityService.getTimeNow() + "User created successfully");
+        log.info("{} User created successfully", utilityService.getTimeNow());
     }
 
     private void checkUsernameAndEmailExists(SignUpRequestDTO registerRequest) throws AlreadyExistsException {
@@ -71,21 +69,12 @@ public class UserService {
     }
 
     private ObjectId createUser(SignUpRequestDTO signUpRequest) {
-        User user = new User();
-
-        user.setUserId(new ObjectId());
-        user.setUsername(signUpRequest.username());
-        user.setPassword(bCryptPasswordEncoder.encode(signUpRequest.password()));
-        user.setEmail(signUpRequest.email());
-        user.setDisplayName(null);
-        user.setProfileAboutText(null);
-        user.setProfileLocation(null);
-//        user.setRoles(assignRoles(signUpRequest.getRoles()));
-        user.setDateOfCreation(LocalDateTime.now());
-        user.setUsersYouFollow(new HashSet<>());
-        user.setVerified(false);
-        user.setLocked(false);
-        user.setEnabled(false);
+        User user = new User.Builder()
+                .userId(new ObjectId())
+                .username(signUpRequest.username())
+                .password(bCryptPasswordEncoder.encode(signUpRequest.password()))
+                .email(signUpRequest.email())
+                .build();
 
         return userRepository.save(user).getUserId();
     }

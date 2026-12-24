@@ -3,17 +3,18 @@ package com.jelaniak.redditcloneproject.config;
 import com.cloudinary.Cloudinary;
 import com.cloudinary.SingletonManager;
 import com.cloudinary.utils.ObjectUtils;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.PostConstruct;
 
-@Slf4j
 @Component
 @PropertySource("classpath:cloudinary.properties")
 public class CloudinaryConfig {
+    private static final Logger log = LoggerFactory.getLogger(CloudinaryConfig.class);
     private final String API_KEY;
     private final String CLOUD_NAME;
     private final String API_SECRET_KEY;
@@ -32,8 +33,7 @@ public class CloudinaryConfig {
         double startTimer = System.nanoTime();
         setupCloudinaryConfig();
         double secondsTaken = ((System.nanoTime() - startTimer)  / 1_000_000_000);
-        log.info("Cloudinary setup finished in: " + secondsTaken + " seconds");
-
+        log.info("Cloudinary setup finished in: {} seconds", secondsTaken);
     }
 
     public void setupCloudinaryConfig() {

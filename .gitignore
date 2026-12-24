@@ -1,1 +1,3 @@
 .reference-material/*
+
+backend/src/main/resources/cloudinary.properties

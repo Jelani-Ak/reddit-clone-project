@@ -1,0 +1,18 @@
+.profile-container {
+    background-color: orange;
+
+    display: flex;
+    align-items: center;
+}
+
+.profile-button {
+    width: 50px;
+    height: auto;
+    padding: 10px;
+
+    background-color: orange;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

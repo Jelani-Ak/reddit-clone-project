@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { MatSidenav } from '@angular/material/sidenav';
 import { NavigationService } from 'app/core/services/navigation/navigation.service';
 
 @Component({
@@ -7,6 +8,9 @@ import { NavigationService } from 'app/core/services/navigation/navigation.servi
   styleUrls: ['./header.component.css'],
 })
 export class HeaderComponent {
+
+  @Input() snav!: MatSidenav;
+
   constructor(private navigationService: NavigationService) {}
 
   public navigate(url: string) {

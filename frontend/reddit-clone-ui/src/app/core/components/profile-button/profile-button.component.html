@@ -1,1 +1,19 @@
-<p>profile-button works!</p>
+<div class="profile-container">
+    <div class="profile-button darken-hover" [matTooltip]="'Open Chat'" matTooltipShowDelay="1000" matRipple>
+        <mat-icon>chat_bubble_outline</mat-icon>
+    </div>
+
+    <div class="profile-button darken-hover" [matTooltip]="'Create Post'" matTooltipShowDelay="1000" matRipple>
+        <mat-icon>add_box</mat-icon>
+    </div>
+
+    <div class="profile-button darken-hover" [matTooltip]="'Open Inbox'" matTooltipShowDelay="1000" matRipple>
+        <mat-icon>notifications_none</mat-icon>
+        <!-- TODO: Switch to Filled in icon with matBadge -->
+    </div>
+
+    <div class="profile-button darken-hover" [matTooltip]="'Open Profile Menu'" matTooltipShowDelay="1000" matRipple>
+        <mat-icon>face</mat-icon>
+        <!-- TODO: Placeholder - Use Avatar instead -->
+    </div>
+</div>
