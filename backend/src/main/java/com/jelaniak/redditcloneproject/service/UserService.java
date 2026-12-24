@@ -3,7 +3,6 @@ package com.jelaniak.redditcloneproject.service;
 import com.jelaniak.redditcloneproject.dto.request.SignUpRequestDTO;
 import com.jelaniak.redditcloneproject.exception.user.AlreadyExistsException;
 import com.jelaniak.redditcloneproject.exception.user.UserNotFoundException;
-import com.jelaniak.redditcloneproject.model.RoleType;
 import com.jelaniak.redditcloneproject.model.User;
 import com.jelaniak.redditcloneproject.repository.UserRepository;
 import lombok.extern.slf4j.Slf4j;
