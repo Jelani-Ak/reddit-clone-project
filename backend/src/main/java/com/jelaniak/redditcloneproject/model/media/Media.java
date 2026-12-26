@@ -1,4 +1,4 @@
-package com.jelaniak.redditcloneproject.model;
+package com.jelaniak.redditcloneproject.model.media;
 
 import java.util.Objects;
 

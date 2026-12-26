@@ -56,8 +56,8 @@
     </div>
 
     <div class="reddit-feed">
-      <div class="reddit-posts" *ngFor="let redditPost of redditPostService.redditPosts">
-        <app-reddit-post [reddit-post]="redditPost"></app-reddit-post>
+      <div class="reddit-posts" *ngFor="let subRedditPost of redditPostService.redditPosts">
+        <app-reddit-post [reddit-post]="subRedditPost"></app-reddit-post>
       </div>
     </div>
   </div>

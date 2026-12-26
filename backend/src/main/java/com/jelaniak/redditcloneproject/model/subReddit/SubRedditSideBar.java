@@ -1,4 +1,4 @@
-package com.jelaniak.redditcloneproject.model;
+package com.jelaniak.redditcloneproject.model.subReddit;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -7,14 +7,14 @@ public class SubRedditSideBar {
 
     //<editor-fold desc="Fields">
     private String subRedditDescription;
-    private Set<RedditFlair> redditFlairs;
+    private Set<SubRedditFlair> subRedditFlairs;
     //</editor-fold>
 
     public SubRedditSideBar() {}
 
     private SubRedditSideBar(Builder builder) {
         this.subRedditDescription = builder.subRedditDescription;
-        this.redditFlairs = new HashSet<>();
+        this.subRedditFlairs = new HashSet<>();
     }
 
     //<editor-fold desc="Getters and Setters">
@@ -26,19 +26,19 @@ public class SubRedditSideBar {
         this.subRedditDescription = subRedditDescription;
     }
 
-    public Set<RedditFlair> getRedditFlairs() {
-        return redditFlairs;
+    public Set<SubRedditFlair> getRedditFlairs() {
+        return subRedditFlairs;
     }
 
-    public void setRedditFlairs(Set<RedditFlair> redditFlairs) {
-        this.redditFlairs = redditFlairs;
+    public void setRedditFlairs(Set<SubRedditFlair> subRedditFlairs) {
+        this.subRedditFlairs = subRedditFlairs;
     }
 
     @Override
     public String toString() {
         return "SubRedditSideBar{" +
                 "subRedditDescription='" + subRedditDescription + '\'' +
-                ", redditFlair=" + redditFlairs +
+                ", redditFlair=" + subRedditFlairs +
                 '}';
     }
     //</editor-fold>

@@ -1,4 +1,4 @@
-package com.jelaniak.redditcloneproject.model;
+package com.jelaniak.redditcloneproject.model.subReddit;
 
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;

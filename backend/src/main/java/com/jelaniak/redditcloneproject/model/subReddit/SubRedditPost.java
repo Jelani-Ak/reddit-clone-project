@@ -1,8 +1,9 @@
-package com.jelaniak.redditcloneproject.model;
+package com.jelaniak.redditcloneproject.model.subReddit;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import com.jelaniak.redditcloneproject.model.media.Media;
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
@@ -12,7 +13,7 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 @Document(value = "Sub-Reddit-Post")
-public class RedditPost {
+public class SubRedditPost {
 
     //<editor-fold desc="Fields">
     @Id
@@ -39,9 +40,9 @@ public class RedditPost {
     // comments - To be queried;
     //</editor-fold>
 
-    public RedditPost() {}
+    public SubRedditPost() {}
 
-    private RedditPost(Builder builder) {
+    private SubRedditPost(Builder builder) {
         this.redditPostId = builder.redditPostId;
         this.authorId = builder.authorId;
         this.subRedditId = builder.subRedditId;
@@ -147,8 +148,8 @@ public class RedditPost {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        RedditPost redditPost = (RedditPost) o;
-        return redditPostId != null && redditPostId.equals(redditPost.redditPostId);
+        SubRedditPost subRedditPost = (SubRedditPost) o;
+        return redditPostId != null && redditPostId.equals(subRedditPost.redditPostId);
     }
 
     @Override
@@ -224,8 +225,8 @@ public class RedditPost {
             return this;
         }
 
-        public RedditPost build() {
-            return new RedditPost(this);
+        public SubRedditPost build() {
+            return new SubRedditPost(this);
         }
     }
 }

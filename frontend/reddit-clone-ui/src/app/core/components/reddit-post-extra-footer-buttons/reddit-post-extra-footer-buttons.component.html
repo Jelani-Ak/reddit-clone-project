@@ -10,9 +10,8 @@
   cdkConnectedOverlay
   [cdkConnectedOverlayOrigin]="trigger"
   [cdkConnectedOverlayOpen]="isOpen"
-  [@inOutAnimation]
 >
-  <ul class="extra-footer-buttons-overlay">
+  <ul class="extra-footer-buttons-overlay" [@inOutAnimation]>
     <li class="extra-footer-button" (click)="isOpen = !isOpen" matRipple>
       <mat-icon>volume_mute</mat-icon> Mute
     </li>

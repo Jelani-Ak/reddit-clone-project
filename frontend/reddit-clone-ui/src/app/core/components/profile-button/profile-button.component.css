@@ -1,18 +1,62 @@
 .profile-container {
-    background-color: orange;
+  background-color: orange;
 
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 }
 
 .profile-button {
-    width: 50px;
-    height: auto;
-    padding: 10px;
+  width: 50px;
+  height: 100%;
+  padding: 10px;
 
-    background-color: orange;
+  background-color: orange;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-options-overlay {
+  display: grid;
+  background-color: orange;
+  margin: 0;
+  padding: 0;
+  width: 250px;
+}
+
+.profile-options-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  height: 100%;
+  background-color: orange;
+  transition: 150ms ease-out;
+}
+
+.profile-options-button:hover {
+  filter: brightness(90%);
+}
+
+.profile-options-item {
+  display: flex;
+  padding: 10px;
+  padding-left: 15px;
+  height: 30px;
+  align-items: center;
+  transition: 150ms ease-out;
+  user-select: none;
+  cursor: pointer;
+  gap: 15px;
+}
+
+.profile-options-item:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+  transition: 150ms ease-out;
+}
+
+.profile-seperator {
+    border-top: 1px solid;
+    border-top-color: black !important;
 }

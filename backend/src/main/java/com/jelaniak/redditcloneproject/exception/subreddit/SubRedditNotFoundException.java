@@ -1,4 +1,4 @@
-package com.jelaniak.redditcloneproject.exception.subReddit;
+package com.jelaniak.redditcloneproject.exception.subreddit;
 
 public class SubRedditNotFoundException extends Exception {
     public SubRedditNotFoundException() {

@@ -1,8 +1,10 @@
-package com.jelaniak.redditcloneproject.model;
+package com.jelaniak.redditcloneproject.model.user;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import com.jelaniak.redditcloneproject.model.role.GlobalRole;
+import com.jelaniak.redditcloneproject.model.media.Media;
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
@@ -22,6 +24,7 @@ public class User {
     @Indexed(unique = true)
     private String username;
     private String password;
+    @Indexed(unique = true)
     private String email;
     private String displayName;
     private String profileAboutText;
@@ -88,6 +91,10 @@ public class User {
 
     public String getUsername() {
         return username;
+    }
+
+    public String getPassword() {
+        return password;
     }
 
     public void setPassword(String password) {

@@ -1,10 +1,11 @@
-package com.jelaniak.redditcloneproject.model;
+package com.jelaniak.redditcloneproject.model.subReddit;
 
+import com.jelaniak.redditcloneproject.model.media.Media;
 import org.bson.types.ObjectId;
 
 import java.util.Objects;
 
-public class RedditFlair {
+public class SubRedditFlair {
 
     //<editor-fold desc="Fields">
     private ObjectId flairId;
@@ -13,9 +14,9 @@ public class RedditFlair {
     private String flairColour;
     //</editor-fold>
 
-    public RedditFlair() {}
+    public SubRedditFlair() {}
 
-    private RedditFlair(Builder builder) {
+    private SubRedditFlair(Builder builder) {
         this.flairId = builder.flairId;
         this.flairName = builder.flairName;
         this.flairIcon = builder.flairIcon;
@@ -59,8 +60,8 @@ public class RedditFlair {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        RedditFlair redditFlair = (RedditFlair) o;
-        return flairId != null && flairId.equals(redditFlair.flairId);
+        SubRedditFlair subRedditFlair = (SubRedditFlair) o;
+        return flairId != null && flairId.equals(subRedditFlair.flairId);
     }
 
     @Override
@@ -105,8 +106,8 @@ public class RedditFlair {
             return this;
         }
 
-        public RedditFlair build() {
-            return new RedditFlair(this);
+        public SubRedditFlair build() {
+            return new SubRedditFlair(this);
         }
     }
 }

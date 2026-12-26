@@ -1,24 +1,17 @@
 package com.jelaniak.redditcloneproject.service;
 
-import com.cloudinary.api.exceptions.NotFound;
 import com.jelaniak.redditcloneproject.dto.request.CreateSubredditRequest;
 import com.jelaniak.redditcloneproject.dto.request.EditSubRedditRequest;
-import com.jelaniak.redditcloneproject.exception.subReddit.SubRedditNotFoundException;
-import com.jelaniak.redditcloneproject.model.SubReddit;
-import com.jelaniak.redditcloneproject.model.SubRedditRole;
-import com.jelaniak.redditcloneproject.model.User;
+import com.jelaniak.redditcloneproject.exception.subreddit.SubRedditAlreadyExistsException;
+import com.jelaniak.redditcloneproject.exception.subreddit.SubRedditNotFoundException;
+import com.jelaniak.redditcloneproject.model.subReddit.SubReddit;
+import com.jelaniak.redditcloneproject.model.subReddit.SubRedditRole;
 import com.jelaniak.redditcloneproject.repository.SubRedditMembershipRepository;
 import com.jelaniak.redditcloneproject.repository.SubRedditRepository;
 import org.bson.types.ObjectId;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.crossstore.ChangeSetPersister;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
-import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class SubRedditService {
@@ -34,6 +27,14 @@ public class SubRedditService {
     }
 
     public ObjectId createSubReddit(CreateSubredditRequest createSubredditRequest) {
+        try {
+            if (subRedditRepository.existsBySubRedditName(createSubredditRequest.subRedditName())) {
+                throw new SubRedditAlreadyExistsException("Subreddit name already exists");
+            }
+        } catch (SubRedditAlreadyExistsException e) {
+            throw new RuntimeException(e);
+        }
+
         SubReddit subReddit = new SubReddit.Builder()
                 .subRedditId(new ObjectId())
                 .subRedditName(createSubredditRequest.subRedditName())

@@ -1,4 +1,4 @@
-package com.jelaniak.redditcloneproject.model;
+package com.jelaniak.redditcloneproject.model.role;
 
 public enum GlobalRole {
     USER,

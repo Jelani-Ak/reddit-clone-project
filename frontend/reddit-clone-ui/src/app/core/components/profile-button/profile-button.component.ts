@@ -5,4 +5,6 @@ import { Component } from '@angular/core';
   templateUrl: './profile-button.component.html',
   styleUrls: ['./profile-button.component.css'],
 })
-export class ProfileButtonComponent {}
+export class ProfileButtonComponent {
+  public isOpen: boolean = false;
+}

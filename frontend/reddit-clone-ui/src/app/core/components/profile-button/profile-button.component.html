@@ -12,8 +12,57 @@
         <!-- TODO: Switch to Filled in icon with matBadge -->
     </div>
 
-    <div class="profile-button darken-hover" [matTooltip]="'Open Profile Menu'" matTooltipShowDelay="1000" matRipple>
+    <div
+        class="profile-options-button profile-button darken-hover"
+        (click)="isOpen = !isOpen"
+        cdkOverlayOrigin
+        #trigger="cdkOverlayOrigin"
+        [matTooltip]="'Open Inbox'" 
+        matTooltipShowDelay="1000"
+        matRipple
+        >
         <mat-icon>face</mat-icon>
-        <!-- TODO: Placeholder - Use Avatar instead -->
     </div>
+    <ng-template
+    cdkConnectedOverlay
+    [cdkConnectedOverlayOrigin]="trigger"
+    [cdkConnectedOverlayOpen]="isOpen"
+    >
+        <ul class="profile-options-overlay">
+            <li class="profile-options-item" (click)="isOpen = !isOpen" matRipple>
+                <mat-icon>face</mat-icon> 
+                View Profile
+            </li>
+
+            <li class="profile-options-item" (click)="isOpen = !isOpen" matRipple>
+                <mat-icon>mode_edit</mat-icon> 
+                Edit Avatar
+            </li>
+
+            <li class="profile-options-item" (click)="isOpen = !isOpen" matRipple>
+                <mat-icon>list_alt</mat-icon> 
+                Drafts
+            </li>
+
+            <li class="profile-options-item" (click)="isOpen = !isOpen" matRipple>
+                <mat-icon>emoji_events</mat-icon> 
+                Achievements
+            </li>
+
+            <li class="profile-options-item" (click)="isOpen = !isOpen" matRipple>
+                <mat-icon>edit_attributes</mat-icon> 
+                Display Mode
+            </li>
+
+            <li class="profile-options-item" (click)="isOpen = !isOpen" matRipple>
+                <mat-icon>logout</mat-icon> 
+                Log Out
+            </li>
+
+            <li class="profile-options-item profile-seperator" (click)="isOpen = !isOpen" matRipple>
+                <mat-icon>settings</mat-icon> 
+                Settings
+            </li>
+        </ul>
+    </ng-template>
 </div>

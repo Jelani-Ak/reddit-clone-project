@@ -35,6 +35,7 @@ import { QuillEditorComponent } from './shared/quill-editor/quill-editor.compone
 import { RedditPostPageComponent } from './modules/home/pages/reddit-post-page/reddit-post-page.component';
 import { SubredditSidePanelComponent } from './shared/components/subreddit-side-panel/subreddit-side-panel.component';
 import { LeftSideBarComponent } from './shared/components/left-side-bar/left-side-bar.component';
+import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -75,7 +76,8 @@ import { LeftSideBarComponent } from './shared/components/left-side-bar/left-sid
     MatChipsModule,
     MatSidenavModule,
     MatListModule,
-    MatExpansionModule
+    MatExpansionModule,
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent],

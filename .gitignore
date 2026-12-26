@@ -1,3 +1,4 @@
 .reference-material/*
 
-backend/src/main/resources/cloudinary.properties
+/backend/src/main/resources/cloudinary.properties
+/backend/src/main/resources/jwt.properties

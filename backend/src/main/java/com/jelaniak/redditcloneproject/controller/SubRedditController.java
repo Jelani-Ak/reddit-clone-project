@@ -2,7 +2,7 @@ package com.jelaniak.redditcloneproject.controller;
 
 import com.jelaniak.redditcloneproject.dto.request.CreateSubredditRequest;
 import com.jelaniak.redditcloneproject.dto.request.DeleteSubredditRequest;
-import com.jelaniak.redditcloneproject.exception.subReddit.SubRedditNotFoundException;
+import com.jelaniak.redditcloneproject.exception.subreddit.SubRedditNotFoundException;
 import com.jelaniak.redditcloneproject.service.SubRedditService;
 import org.bson.types.ObjectId;
 import org.springframework.http.HttpStatus;
