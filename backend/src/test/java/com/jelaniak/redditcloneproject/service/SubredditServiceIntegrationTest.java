@@ -1,10 +1,13 @@
 package com.jelaniak.redditcloneproject.service;
 
 import com.jelaniak.redditcloneproject.dto.request.CreateSubredditRequest;
+import com.jelaniak.redditcloneproject.exception.user.UserNotFoundException;
 import com.jelaniak.redditcloneproject.model.subreddit.SubredditMembership;
 import com.jelaniak.redditcloneproject.repository.SubredditMembershipRepository;
 import com.jelaniak.redditcloneproject.repository.SubredditRepository;
 import org.bson.types.ObjectId;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,6 +38,12 @@ class SubredditServiceIntegrationTest {
         subredditRepository.deleteAll();
         subredditMembershipRepository.deleteAll();
     }
+    
+    @AfterAll
+    void tearDown() {
+        subredditRepository.deleteAll();
+        subredditMembershipRepository.deleteAll();
+    }
 
     @Test
     void createSubreddit_shouldRollback_whenMembershipCreationFails() {
@@ -54,7 +63,7 @@ class SubredditServiceIntegrationTest {
 
         System.out.println("Before: " + subredditRepository.existsBySubredditName(subredditName));
 
-        assertThrows(RuntimeException.class,
+        assertThrows(UserNotFoundException.class,
                 () -> subredditService.createSubreddit(request));
 
 
