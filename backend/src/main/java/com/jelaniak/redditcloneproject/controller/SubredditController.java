@@ -1,17 +1,8 @@
 package com.jelaniak.redditcloneproject.controller;
 
-import com.jelaniak.redditcloneproject.dto.request.CreateSubredditRequest;
-import com.jelaniak.redditcloneproject.dto.request.DeleteSubredditRequest;
-import com.jelaniak.redditcloneproject.dto.request.JoinSubredditRequest;
-import com.jelaniak.redditcloneproject.dto.request.LeaveSubredditRequest;
-import com.jelaniak.redditcloneproject.dto.response.JoinSubredditResponse;
-import com.jelaniak.redditcloneproject.dto.response.LeaveSubredditResponse;
-import com.jelaniak.redditcloneproject.dto.response.SubredditResponse;
-import com.jelaniak.redditcloneproject.dto.response.SubredditSummaryResponse;
-import com.jelaniak.redditcloneproject.exception.subreddit.SubredditMemberAlreadyExistsException;
-import com.jelaniak.redditcloneproject.exception.subreddit.SubredditAlreadyExistsException;
-import com.jelaniak.redditcloneproject.exception.subreddit.SubredditMembershipNotFoundException;
-import com.jelaniak.redditcloneproject.exception.subreddit.SubredditNotFoundException;
+import com.jelaniak.redditcloneproject.dto.request.*;
+import com.jelaniak.redditcloneproject.dto.response.*;
+import com.jelaniak.redditcloneproject.exception.subreddit.*;
 import com.jelaniak.redditcloneproject.exception.user.UserNotFoundException;
 import com.jelaniak.redditcloneproject.service.SubredditService;
 import org.bson.types.ObjectId;
@@ -19,6 +10,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping(value = "/api/v1/")
@@ -31,15 +24,15 @@ public class SubredditController {
     }
 
     @PostMapping(value = "subreddit")
-    public ResponseEntity<ObjectId> createSubreddit(@RequestBody CreateSubredditRequest data)
+    public ResponseEntity<ObjectId> createSubreddit(@RequestBody CreateSubredditRequest request)
             throws SubredditAlreadyExistsException, UserNotFoundException {
-        return new ResponseEntity<>(subredditService.createSubreddit(data), HttpStatus.CREATED);
+        return new ResponseEntity<>(subredditService.createSubreddit(request), HttpStatus.CREATED);
     }
 
     @DeleteMapping(value = "subreddits")
-    public ResponseEntity<String> deleteSubreddit(@RequestBody DeleteSubredditRequest data)
+    public ResponseEntity<String> deleteSubreddit(@RequestBody DeleteSubredditRequest request)
             throws SubredditNotFoundException {
-        return new ResponseEntity<>(subredditService.deleteSubreddit(data.subredditId(), data.userId()), HttpStatus.ACCEPTED);
+        return new ResponseEntity<>(subredditService.deleteSubreddit(request.subredditId(), request.userId()), HttpStatus.ACCEPTED);
     }
 
     @GetMapping("subreddits/{subredditId}")
@@ -69,5 +62,16 @@ public class SubredditController {
     @GetMapping("subreddits-<placeholder>")
     public ResponseEntity<Page<SubredditSummaryResponse>> getAllSubredditsAsCustomPageable(@RequestBody int page, @RequestBody int size) {
         return new ResponseEntity<>(subredditService.getAllSubredditsAsCustomPageable(page, size), HttpStatus.OK);
+    }
+
+    @GetMapping(value = "users/{userId}/subreddits")
+    public ResponseEntity<List<SubredditLeftSideBarSummaryResponse>> getUserSubreddits(@PathVariable ObjectId userId) throws UserNotFoundException {
+        return new ResponseEntity<>(subredditService.getUserSubreddits(userId), HttpStatus.OK);
+    }
+
+    @PutMapping(value = "users/{actorId}/subreddits/update-role")
+    public ResponseEntity<SubredditMemberResponse> updateMemberRole(@PathVariable ObjectId actorId, @RequestBody SubredditMemberRequest request)
+            throws SubredditMembershipNotFoundException, InsufficientPermissionsException {
+        return new ResponseEntity<>(subredditService.updateMemberRole(actorId, request), HttpStatus.OK);
     }
 }

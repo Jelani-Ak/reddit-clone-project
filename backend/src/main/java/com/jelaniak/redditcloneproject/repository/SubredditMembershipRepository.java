@@ -12,9 +12,11 @@ import java.util.Optional;
 
 @Repository
 public interface SubredditMembershipRepository extends MongoRepository<SubredditMembership, ObjectId> {
-    List<SubredditMembership> findByUserId(ObjectId userId);
+    List<SubredditMembership> findAllUserMembershipsByUserId(ObjectId userId);
 
     List<SubredditMembership> findBySubredditId(ObjectId subredditId);
+
+    Optional<SubredditMembership> findBySubredditIdAndUserId(ObjectId subredditId, ObjectId userId);
 
     boolean existsByUserIdAndSubredditId(ObjectId userId, ObjectId subredditId);
 
@@ -23,6 +25,4 @@ public interface SubredditMembershipRepository extends MongoRepository<Subreddit
             ObjectId userId,
             Collection<SubredditRole> roles
     );
-
-    Optional<SubredditMembership> findBySubredditIdAndUserId(ObjectId subredditId, ObjectId userId);
 }

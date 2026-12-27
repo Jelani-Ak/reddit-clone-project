@@ -1,8 +1,6 @@
 package com.jelaniak.redditcloneproject.model.subreddit;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
@@ -22,13 +20,8 @@ public class SubredditMembership {
 
     //<editor-fold desc="Fields">
     @Id
-    @JsonSerialize(using = ToStringSerializer.class)
     private ObjectId membershipId = new ObjectId();
-
-    @JsonSerialize(using = ToStringSerializer.class)
     private ObjectId userId;
-
-    @JsonSerialize(using = ToStringSerializer.class)
     private ObjectId subredditId;
 
     private SubredditRole subredditRole;
@@ -45,7 +38,7 @@ public class SubredditMembership {
         this.subredditId = builder.subredditId;
         this.subredditRole = Objects.requireNonNull(
                 builder.subredditRole,
-                "subredditRole cannot be null"
+                "Role cannot be null"
         );
     }
 
@@ -57,6 +50,8 @@ public class SubredditMembership {
     public ObjectId getUserId() {
         return userId;
     }
+
+    public void setUserId(ObjectId userId) { this.userId = userId; }
 
     public ObjectId getSubredditId() {
         return subredditId;
@@ -97,7 +92,7 @@ public class SubredditMembership {
                 "membershipId=" + membershipId +
                 ", userId=" + userId +
                 ", subredditId=" + subredditId +
-                ", subredditRole=" + subredditRole +
+                ", targetCurrentRole=" + subredditRole +
                 ", dateJoined=" + dateJoined +
                 '}';
     }
@@ -124,7 +119,7 @@ public class SubredditMembership {
         }
 
         public SubredditMembership build() {
-            Objects.requireNonNull(subredditRole, "subredditRole cannot be null");
+            Objects.requireNonNull(subredditRole, "targetCurrentRole cannot be null");
 
             return new SubredditMembership(this);
         }

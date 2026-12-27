@@ -2,11 +2,10 @@ package com.jelaniak.redditcloneproject.service;
 
 import com.jelaniak.redditcloneproject.dto.request.CreateSubredditRequest;
 import com.jelaniak.redditcloneproject.dto.request.EditSubredditRequest;
+import com.jelaniak.redditcloneproject.dto.request.SubredditMemberRequest;
+import com.jelaniak.redditcloneproject.dto.request.TransferOwnershipRequest;
 import com.jelaniak.redditcloneproject.dto.response.*;
-import com.jelaniak.redditcloneproject.exception.subreddit.SubredditMemberAlreadyExistsException;
-import com.jelaniak.redditcloneproject.exception.subreddit.SubredditAlreadyExistsException;
-import com.jelaniak.redditcloneproject.exception.subreddit.SubredditMembershipNotFoundException;
-import com.jelaniak.redditcloneproject.exception.subreddit.SubredditNotFoundException;
+import com.jelaniak.redditcloneproject.exception.subreddit.*;
 import com.jelaniak.redditcloneproject.exception.user.UserNotFoundException;
 import com.jelaniak.redditcloneproject.model.subreddit.Subreddit;
 import com.jelaniak.redditcloneproject.model.subreddit.SubredditMembership;
@@ -21,10 +20,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.EnumSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 
 @Service
@@ -32,6 +28,11 @@ public class SubredditService {
 
     private static final Set<SubredditRole> MODERATOR_ROLES = EnumSet.of(
             SubredditRole.SUBREDDIT_MODERATOR,
+            SubredditRole.SUBREDDIT_ADMIN,
+            SubredditRole.SUBREDDIT_OWNER
+    );
+
+    private static final Set<SubredditRole> ADMIN_ROLES = EnumSet.of(
             SubredditRole.SUBREDDIT_ADMIN,
             SubredditRole.SUBREDDIT_OWNER
     );
@@ -140,7 +141,7 @@ public class SubredditService {
     private SubredditMembership findMembership(ObjectId subredditId, ObjectId userId) throws SubredditMembershipNotFoundException {
         return subredditMembershipRepository.findBySubredditIdAndUserId(subredditId, userId)
                 .orElseThrow(() -> new SubredditMembershipNotFoundException(
-                        "Failed to find membership with UserId: " + userId + "and SubredditId: " +subredditId
+                        "Failed to find membership with UserId: " + userId + " and SubredditId: " +subredditId
                 ));
     }
 
@@ -228,5 +229,104 @@ public class SubredditService {
                 subreddit.getSubredditName(),
                 "You have left " + subreddit.getSubredditName() + " successfully"
         );
+    }
+
+    public List<SubredditLeftSideBarSummaryResponse> getUserSubreddits(ObjectId userId) throws UserNotFoundException {
+        if (!userService.existsByUserId(userId))
+            throw new UserNotFoundException("Failed to find User with Id: " + userId);
+
+        List<ObjectId> subredditIds = subredditMembershipRepository.findAllUserMembershipsByUserId(userId)
+                .stream()
+                .map(SubredditMembership::getSubredditId)
+                .toList();
+
+        if (subredditIds.isEmpty())
+            return Collections.emptyList();
+
+        return subredditRepository.findBySubredditIdIn(subredditIds)
+                .stream()
+                .map(SubredditLeftSideBarSummaryResponse::new)
+                .toList();
+    }
+
+    public SubredditMemberResponse updateMemberRole(
+            ObjectId actorId,
+            SubredditMemberRequest request
+    ) throws SubredditMembershipNotFoundException, InsufficientPermissionsException {
+
+        SubredditMembership actorMembership = findMembership(
+                request.subredditId(),
+                actorId
+        );
+
+        validateRoleChange(
+                actorMembership.getSubredditRole(),
+                request.targetRequestedRole()
+        );
+
+        SubredditMembership targetMembership = findMembership(
+                request.subredditId(),
+                request.targetUserId()
+        );
+
+        targetMembership.setSubredditRole(request.targetRequestedRole());
+
+        subredditMembershipRepository.save(targetMembership);
+
+        return new SubredditMemberResponse(
+                request.targetUserId(),
+                request.targetRequestedRole()
+        );
+    }
+
+    @Transactional
+    public void transferOwnership(
+            ObjectId currentOwnerId,
+            TransferOwnershipRequest request
+    ) throws SubredditMembershipNotFoundException, InsufficientPermissionsException {
+        if (currentOwnerId.equals(request.newOwnerId())) {
+            throw new IllegalArgumentException("You are already the subreddit owner");
+        }
+
+        SubredditMembership currentOwner = findMembership(
+                request.subredditId(),
+                currentOwnerId
+        );
+
+        if (currentOwner.getSubredditRole() != SubredditRole.SUBREDDIT_OWNER) {
+            throw new InsufficientPermissionsException(
+                    "Only the subreddit owner can transfer ownership"
+            );
+        }
+
+        SubredditMembership newOwner = findMembership(
+                request.subredditId(),
+                request.newOwnerId()
+        );
+
+        currentOwner.setSubredditRole(SubredditRole.SUBREDDIT_ADMIN);
+        newOwner.setSubredditRole(SubredditRole.SUBREDDIT_OWNER);
+
+        subredditMembershipRepository.saveAll(
+                List.of(currentOwner, newOwner)
+        );
+    }
+
+    private void validateRoleChange(
+            SubredditRole actorRole,
+            SubredditRole targetRequestedRole
+    ) throws InsufficientPermissionsException {
+        if (actorRole == SubredditRole.SUBREDDIT_USER) {
+            throw new InsufficientPermissionsException(
+                    "You are not permitted to change roles"
+            );
+        }
+
+        if (actorRole == SubredditRole.SUBREDDIT_MODERATOR
+                && ADMIN_ROLES.contains(targetRequestedRole)) {
+            throw new InsufficientPermissionsException(
+                    "You are not permitted to assign this role"
+            );
+        }
     }
 }

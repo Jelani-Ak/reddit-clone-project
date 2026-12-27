@@ -2,10 +2,8 @@ package com.jelaniak.redditcloneproject.model.user;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
-import com.jelaniak.redditcloneproject.model.role.GlobalRole;
 import com.jelaniak.redditcloneproject.model.media.Media;
+import com.jelaniak.redditcloneproject.model.role.GlobalRole;
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
@@ -13,14 +11,16 @@ import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
 
 @Document(value = "user")
 public class User {
 
     //<editor-fold desc="Fields">
     @Id
-    @JsonSerialize(using = ToStringSerializer.class)
     private ObjectId userId = new ObjectId();
     @Indexed(unique = true)
     private String username;

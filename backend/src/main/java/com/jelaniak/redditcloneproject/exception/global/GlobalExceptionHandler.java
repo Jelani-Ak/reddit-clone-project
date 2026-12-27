@@ -1,9 +1,6 @@
 package com.jelaniak.redditcloneproject.exception.global;
 
-import com.jelaniak.redditcloneproject.exception.subreddit.SubredditMemberAlreadyExistsException;
-import com.jelaniak.redditcloneproject.exception.subreddit.SubredditAlreadyExistsException;
-import com.jelaniak.redditcloneproject.exception.subreddit.SubredditMembershipNotFoundException;
-import com.jelaniak.redditcloneproject.exception.subreddit.SubredditNotFoundException;
+import com.jelaniak.redditcloneproject.exception.subreddit.*;
 import com.jelaniak.redditcloneproject.exception.user.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,6 +9,17 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    //<editor-fold desc="Permission Exceptions">
+    @ExceptionHandler(InsufficientPermissionsException.class)
+    public ResponseEntity<String> handleInsufficientPermissionsException(
+            InsufficientPermissionsException exception) {
+
+        return ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
+                .body(exception.getMessage());
+    }
+    //</editor-fold>
 
     //<editor-fold desc="Subreddit Exceptions">
     @ExceptionHandler(SubredditAlreadyExistsException.class)

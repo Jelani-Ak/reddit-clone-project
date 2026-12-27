@@ -43,17 +43,47 @@ public class DevelopmentDataSeeder implements ApplicationRunner {
     }
 
     private void createDefaultTestUser() {
-        if (userRepository.existsByUsername("test")) {
+        if (
+            userRepository.existsByUsername("user") ||
+            userRepository.existsByUsername("moderator") ||
+            userRepository.existsByUsername("admin") ||
+            userRepository.existsByUsername("owner")
+        ) {
             return;
         }
 
+        String password = passwordEncoder.encode(devUserPassword);
+
         User devUser = new User.Builder()
-                .username("test")
-                .email("test@test.com")
-                .password(passwordEncoder.encode(devUserPassword))
+                .username("user")
+                .email("user@test.com")
+                .password(password)
                 .build();
 
-        userRepository.save(devUser);
+        User devModerator = new User.Builder()
+                .username("moderator")
+                .email("moderator@test.com")
+                .password(password)
+                .build();
+
+        User devAdmin = new User.Builder()
+                .username("admin")
+                .email("admin@test.com")
+                .password(password)
+                .build();
+
+        User devOwner = new User.Builder()
+                .username("owner")
+                .email("owner@test.com")
+                .password(password)
+                .build();
+
+        userRepository.saveAll(List.of(
+                devUser,
+                devModerator,
+                devAdmin,
+                devOwner
+        ));
     }
 
     private void createDefaultTestSubreddits() {

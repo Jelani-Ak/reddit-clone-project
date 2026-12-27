@@ -1,8 +1,6 @@
 package com.jelaniak.redditcloneproject.model.subreddit;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import com.jelaniak.redditcloneproject.model.media.Media;
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.CreatedDate;
@@ -17,13 +15,9 @@ public class SubredditPost {
 
     //<editor-fold desc="Fields">
     @Id
-    @JsonSerialize(using = ToStringSerializer.class)
     private ObjectId redditPostId = new ObjectId();
-    @JsonSerialize(using = ToStringSerializer.class)
     private ObjectId authorId;
-    @JsonSerialize(using = ToStringSerializer.class)
     private ObjectId subredditId;
-    @JsonSerialize(using = ToStringSerializer.class)
     private ObjectId subredditFlairId;
 
     private String authorName;

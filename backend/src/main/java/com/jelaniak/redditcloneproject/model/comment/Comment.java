@@ -2,8 +2,6 @@
 package com.jelaniak.redditcloneproject.model.comment;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import com.jelaniak.redditcloneproject.model.media.Media;
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.CreatedDate;
@@ -18,16 +16,9 @@ public class Comment {
 
     //<editor-fold desc="Fields">
     @Id
-    @JsonSerialize(using = ToStringSerializer.class)
     private ObjectId commentId = new ObjectId();
-
-    @JsonSerialize(using = ToStringSerializer.class)
     private ObjectId parentPostId;
-
-    @JsonSerialize(using = ToStringSerializer.class)
     private ObjectId parentCommentId;
-
-    @JsonSerialize(using = ToStringSerializer.class)
     private ObjectId userId;
 
     private Media media;
