@@ -6,7 +6,7 @@ export type RedditPost = {
   redditPostId: string;
   authorId: string;
   authorName: string;
-  subRedditName: string;
+  subredditName: string;
   media: Media | undefined;
   title: string;
   content: string;

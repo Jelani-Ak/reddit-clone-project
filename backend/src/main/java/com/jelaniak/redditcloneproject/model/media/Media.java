@@ -23,10 +23,6 @@ public class Media {
         return mediaKey;
     }
 
-    public void setMediaKey(String mediaKey) {
-        this.mediaKey = mediaKey;
-    }
-
     public String getMediaUrl() {
         return mediaUrl;
     }

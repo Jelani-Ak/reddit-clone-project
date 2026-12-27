@@ -1,6 +1,7 @@
 package com.jelaniak.redditcloneproject.model.user;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import com.jelaniak.redditcloneproject.model.role.GlobalRole;
@@ -14,13 +15,13 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.LocalDateTime;
 import java.util.*;
 
-@Document(value = "User")
+@Document(value = "user")
 public class User {
 
     //<editor-fold desc="Fields">
     @Id
     @JsonSerialize(using = ToStringSerializer.class)
-    private ObjectId userId;
+    private ObjectId userId = new ObjectId();
     @Indexed(unique = true)
     private String username;
     private String password;
@@ -30,7 +31,7 @@ public class User {
     private String profileAboutText;
     private String profileLocation;
     private GlobalRole globalRole;
-    private List<String> profileSocialLinks;
+    private List<String> profileSocialLinks = new ArrayList<>();
 
     @CreatedDate
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
@@ -59,7 +60,6 @@ public class User {
     public User () {}
 
     private User(Builder builder) {
-        this.userId = builder.userId;
         this.username = builder.username;
         this.password = builder.password;
         this.email = builder.email;
@@ -85,14 +85,11 @@ public class User {
         return userId;
     }
 
-    public void setUserId(ObjectId userId) {
-        this.userId = userId;
-    }
-
     public String getUsername() {
         return username;
     }
 
+    @JsonIgnore
     public String getPassword() {
         return password;
     }
@@ -134,11 +131,13 @@ public class User {
     }
 
     public List<String> getProfileSocialLinks() {
-        return profileSocialLinks;
+        return Collections.unmodifiableList(profileSocialLinks);
     }
 
     public void setProfileSocialLinks(List<String> profileSocialLinks) {
-        this.profileSocialLinks = profileSocialLinks;
+        this.profileSocialLinks = profileSocialLinks == null
+                ? new ArrayList<>()
+                : new ArrayList<>(profileSocialLinks);
     }
 
     public GlobalRole getGlobalRole() {
@@ -232,7 +231,6 @@ public class User {
     //</editor-fold>
 
     public static class Builder {
-        private ObjectId userId;
         private String username;
         private String password;
         private String email;
@@ -249,11 +247,6 @@ public class User {
         // Actioned meaning, liked, disliked, saved, hidden etc
         // actionedRedditPosts - To be queried;
         // actionedComments - To be queried;
-
-        public Builder userId(ObjectId userId) {
-            this.userId = userId;
-            return this;
-        }
 
         public Builder username(String username) {
             this.username = username;

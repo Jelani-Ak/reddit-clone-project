@@ -28,7 +28,7 @@ export class RedditPostComponent {
 
   public viewPost(RedditPost: RedditPost) {
     const queryParams = {
-      subRedditName: RedditPost.subRedditName,
+      subredditName: RedditPost.subredditName,
       redditPostId: RedditPost.redditPostId,
     };
 

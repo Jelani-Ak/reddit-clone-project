@@ -1,4 +1,4 @@
-package com.jelaniak.redditcloneproject.model.subReddit;
+package com.jelaniak.redditcloneproject.model.subreddit;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -12,22 +12,22 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
-@Document(value = "Sub-Reddit-Post")
-public class SubRedditPost {
+@Document(value = "subreddit-post")
+public class SubredditPost {
 
     //<editor-fold desc="Fields">
     @Id
     @JsonSerialize(using = ToStringSerializer.class)
-    private ObjectId redditPostId;
+    private ObjectId redditPostId = new ObjectId();
     @JsonSerialize(using = ToStringSerializer.class)
     private ObjectId authorId;
     @JsonSerialize(using = ToStringSerializer.class)
-    private ObjectId subRedditId;
+    private ObjectId subredditId;
     @JsonSerialize(using = ToStringSerializer.class)
-    private ObjectId subRedditFlairId;
+    private ObjectId subredditFlairId;
 
     private String authorName;
-    private String subRedditName;
+    private String subredditName;
     private Media media;
     private String content;
     private int likes;
@@ -40,15 +40,14 @@ public class SubRedditPost {
     // comments - To be queried;
     //</editor-fold>
 
-    public SubRedditPost() {}
+    public SubredditPost() {}
 
-    private SubRedditPost(Builder builder) {
-        this.redditPostId = builder.redditPostId;
+    private SubredditPost(Builder builder) {
         this.authorId = builder.authorId;
-        this.subRedditId = builder.subRedditId;
-        this.subRedditFlairId = builder.subRedditFlairId;
+        this.subredditId = builder.subredditId;
+        this.subredditFlairId = builder.subredditFlairId;
         this.authorName = builder.authorName;
-        this.subRedditName = builder.subRedditName;
+        this.subredditName = builder.subredditName;
         this.media = builder.media;
         this.content = builder.content;
         this.likes = 0;
@@ -60,10 +59,6 @@ public class SubRedditPost {
         return redditPostId;
     }
 
-    public void setRedditPostId(ObjectId redditPostId) {
-        this.redditPostId = redditPostId;
-    }
-
     public ObjectId getAuthorId() {
         return authorId;
     }
@@ -72,12 +67,12 @@ public class SubRedditPost {
         this.authorId = authorId;
     }
 
-    public ObjectId getSubRedditId() {
-        return subRedditId;
+    public ObjectId getSubredditId() {
+        return subredditId;
     }
 
-    public void setSubRedditId(ObjectId subRedditId) {
-        this.subRedditId = subRedditId;
+    public void setSubredditId(ObjectId subredditId) {
+        this.subredditId = subredditId;
     }
 
     public String getAuthorName() {
@@ -88,12 +83,12 @@ public class SubRedditPost {
         this.authorName = authorName;
     }
 
-    public String getSubRedditName() {
-        return subRedditName;
+    public String getSubredditName() {
+        return subredditName;
     }
 
-    public void setSubRedditName(String subRedditName) {
-        this.subRedditName = subRedditName;
+    public void setSubredditName(String subredditName) {
+        this.subredditName = subredditName;
     }
 
     public Media getMedia() {
@@ -112,28 +107,40 @@ public class SubRedditPost {
         this.content = content;
     }
 
-    public ObjectId getSubRedditFlairId() {
-        return subRedditFlairId;
+    public ObjectId getSubredditFlairId() {
+        return subredditFlairId;
     }
 
-    public void setSubRedditFlairId(ObjectId subRedditFlairId) {
-        this.subRedditFlairId = subRedditFlairId;
+    public void setSubredditFlairId(ObjectId subredditFlairId) {
+        this.subredditFlairId = subredditFlairId;
     }
 
     public int getLikes() {
         return likes;
     }
 
-    public void setLikes(int likes) {
-        this.likes = likes;
+    public void incrementLikes() {
+        likes++;
+    }
+
+    public void decrementLikes() {
+        if (likes > 0) {
+            likes--;
+        }
     }
 
     public int getDislikes() {
         return dislikes;
     }
 
-    public void setDislikes(int dislikes) {
-        this.dislikes = dislikes;
+    public void incrementDislikes() {
+        dislikes++;
+    }
+
+    public void decrementDislikes() {
+        if (dislikes > 0) {
+            dislikes--;
+        }
     }
 
     public LocalDateTime getDateOfCreation() {
@@ -148,8 +155,8 @@ public class SubRedditPost {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        SubRedditPost subRedditPost = (SubRedditPost) o;
-        return redditPostId != null && redditPostId.equals(subRedditPost.redditPostId);
+        SubredditPost subredditPost = (SubredditPost) o;
+        return redditPostId != null && redditPostId.equals(subredditPost.redditPostId);
     }
 
     @Override
@@ -162,10 +169,10 @@ public class SubRedditPost {
         return "RedditPost{" +
                 "redditPostId=" + redditPostId +
                 ", authorId=" + authorId +
-                ", subRedditId=" + subRedditId +
-                ", subRedditFlairId=" + subRedditFlairId +
+                ", subredditId=" + subredditId +
+                ", subredditFlairId=" + subredditFlairId +
                 ", authorName='" + authorName + '\'' +
-                ", subRedditName='" + subRedditName + '\'' +
+                ", subredditName='" + subredditName + '\'' +
                 ", media=" + media +
                 ", content='" + content + '\'' +
                 ", likes=" + likes +
@@ -176,27 +183,21 @@ public class SubRedditPost {
     //</editor-fold>
 
     public static class Builder {
-        private ObjectId redditPostId;
         private ObjectId authorId;
-        private ObjectId subRedditId;
-        private ObjectId subRedditFlairId;
+        private ObjectId subredditId;
+        private ObjectId subredditFlairId;
         private String authorName;
-        private String subRedditName;
+        private String subredditName;
         private Media media;
         private String content;
-
-        public Builder redditPostId(ObjectId redditPostId) {
-            this.redditPostId = redditPostId;
-            return this;
-        }
 
         public Builder authorId(ObjectId authorId) {
             this.authorId = authorId;
             return this;
         }
 
-        public Builder subRedditId(ObjectId subRedditId) {
-            this.subRedditId = subRedditId;
+        public Builder subredditId(ObjectId subredditId) {
+            this.subredditId = subredditId;
             return this;
         }
 
@@ -205,8 +206,8 @@ public class SubRedditPost {
             return this;
         }
 
-        public Builder subRedditName(String subRedditName) {
-            this.subRedditName = subRedditName;
+        public Builder subredditName(String subredditName) {
+            this.subredditName = subredditName;
             return this;
         }
 
@@ -220,13 +221,13 @@ public class SubRedditPost {
             return this;
         }
 
-        public Builder subRedditFlairId(ObjectId subRedditFlairId) {
-            this.subRedditFlairId = subRedditFlairId;
+        public Builder subredditFlairId(ObjectId subredditFlairId) {
+            this.subredditFlairId = subredditFlairId;
             return this;
         }
 
-        public SubRedditPost build() {
-            return new SubRedditPost(this);
+        public SubredditPost build() {
+            return new SubredditPost(this);
         }
     }
 }

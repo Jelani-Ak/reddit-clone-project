@@ -1,3 +1,3 @@
-export type SubReddit = {
-  
+export type Subreddit = {
+
 };

@@ -1,7 +1,10 @@
 package com.jelaniak.redditcloneproject.dto.request;
 
+import org.bson.types.ObjectId;
+
 public record CreateSubredditRequest(
-        String subRedditName,
-        String subRedditDescription
+        ObjectId userId,
+        String subredditName,
+        String subredditDescription
 ) {
 }

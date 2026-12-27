@@ -39,7 +39,7 @@ export class RedditPostService {
     for (let index = 0; index < 10; index++) {
       this.redditPosts.push({
         redditPostId: `${index} ID`,
-        subRedditName: `SUBREDDIT TITLE ${index}`,
+        subredditName: `SUBREDDIT TITLE ${index}`,
         authorId: `AUTHOR ID ${index}`,
         authorName: `AUTHOR NAME ${index}`,
         media: {

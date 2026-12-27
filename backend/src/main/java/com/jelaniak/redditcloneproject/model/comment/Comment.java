@@ -13,13 +13,13 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
-@Document(value = "Sub-Reddit-Comment")
+@Document(value = "subreddit-comment")
 public class Comment {
 
     //<editor-fold desc="Fields">
     @Id
     @JsonSerialize(using = ToStringSerializer.class)
-    private ObjectId commentId;
+    private ObjectId commentId = new ObjectId();
 
     @JsonSerialize(using = ToStringSerializer.class)
     private ObjectId parentPostId;
@@ -41,7 +41,6 @@ public class Comment {
     public Comment() {}
 
     private Comment(Builder builder) {
-        this.commentId = builder.commentId;
         this.parentPostId = builder.parentPostId;
         this.parentCommentId = builder.parentCommentId;
         this.userId = builder.userId;
@@ -52,10 +51,6 @@ public class Comment {
     //<editor-fold desc="Getters and Setters">
     public ObjectId getCommentId() {
         return commentId;
-    }
-
-    public void setCommentId(ObjectId commentId) {
-        this.commentId = commentId;
     }
 
     public ObjectId getParentPostId() {
@@ -122,28 +117,23 @@ public class Comment {
     @Override
     public String toString() {
         return "Comment{" +
-                "dateOfCreation=" + dateOfCreation +
+                "commentId=" + commentId +
+                ", parentPostId=" + parentPostId +
                 ", parentCommentId=" + parentCommentId +
-                ", commentId=" + commentId +
                 ", userId=" + userId +
                 ", media=" + media +
                 ", content='" + content + '\'' +
+                ", dateOfCreation=" + dateOfCreation +
                 '}';
     }
     //</editor-fold>
 
     public static class Builder {
-        private ObjectId commentId;
         private ObjectId parentPostId;
         private ObjectId parentCommentId;
         private ObjectId userId;
         private Media media;
         private String content;
-
-        public Builder commentId(ObjectId commentId) {
-            this.commentId = commentId;
-            return this;
-        }
 
         public Builder parentPostId(ObjectId parentPostId) {
             this.parentPostId = parentPostId;

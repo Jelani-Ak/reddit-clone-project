@@ -1,7 +1,7 @@
 package com.jelaniak.redditcloneproject.exception.global;
 
-import com.jelaniak.redditcloneproject.exception.subreddit.SubRedditAlreadyExistsException;
-import com.jelaniak.redditcloneproject.exception.subreddit.SubRedditNotFoundException;
+import com.jelaniak.redditcloneproject.exception.subreddit.SubredditAlreadyExistsException;
+import com.jelaniak.redditcloneproject.exception.subreddit.SubredditNotFoundException;
 import com.jelaniak.redditcloneproject.exception.user.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -11,19 +11,19 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    //<editor-fold desc="SubReddit Exceptions">
-    @ExceptionHandler(SubRedditAlreadyExistsException.class)
-    public ResponseEntity<String> handleSubRedditAlreadyExistsException(
-            SubRedditAlreadyExistsException exception) {
+    //<editor-fold desc="Subreddit Exceptions">
+    @ExceptionHandler(SubredditAlreadyExistsException.class)
+    public ResponseEntity<String> handleSubredditAlreadyExistsException(
+            SubredditAlreadyExistsException exception) {
 
         return ResponseEntity
                 .status(HttpStatus.CONFLICT)
                 .body(exception.getMessage());
     }
 
-    @ExceptionHandler(SubRedditNotFoundException.class)
-    public ResponseEntity<String> handleSubRedditNotFoundException(
-            SubRedditNotFoundException exception) {
+    @ExceptionHandler(SubredditNotFoundException.class)
+    public ResponseEntity<String> handleSubredditNotFoundException(
+            SubredditNotFoundException exception) {
 
         return ResponseEntity
                 .status(HttpStatus.NOT_FOUND)
