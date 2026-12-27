@@ -1,0 +1,83 @@
+<div class="back-button-container">
+  test
+</div>
+
+<div class="subreddit-post">
+  <div class="subreddit-post-left-side">
+    <div class="subreddit-post-votes">
+      <div class="up-arrow arrows darken-hover" matRipple><mat-icon>arrow_upward</mat-icon></div>
+      <p class="subreddit-post-like-count">{{ subredditPost.likes }}</p>
+      <div class="down-arrow arrows darken-hover" matRipple><mat-icon>arrow_downward</mat-icon></div>
+    </div>
+  </div>
+
+  <div class="subreddit-post-right-side">
+    <div class="subreddit-post-details">
+      <small class="sub-subreddit-name">r/{{ subredditPost.subredditName }}</small>
+      <small>•</small>
+      <small class="subreddit-post-author">Posted by u/{{ subredditPost.authorName }}</small>
+      <small class="date-of-creaion">{{ subredditPost.dateOfCreation | date : 'medium' }}</small>
+    </div>
+
+    <div class="subreddit-post-title-and-flair">
+      <p class="subreddit-post-title">{{ subredditPost.title }}</p>
+      <p class="subreddit-post-flair darken-hover" [style.backgroundColor]="subredditPost.subredditFlair.flairColour" matRipple>
+        {{ subredditPost.subredditFlair.flairName }}
+      </p>
+    </div>
+
+    <div *ngIf="subredditPost.media" class="subreddit-post-media-container">
+      <div class="subreddit-post-media-content">
+        <img
+          class="subreddit-post-media-image set-media-dimensions"
+          *ngIf="isAcceptableImage(subredditPost.media.mediaType) && redditPostService.imageLoaded"
+          src="{{ subredditPost.media.mediaUrl }}"
+          onerror="this.style.display='none'"
+        />
+
+        <video
+          loop
+          muted
+          controls
+          preload="auto"
+          class="subreddit-post-media-video set-media-dimensions"
+          *ngIf="isAcceptableVideo(subredditPost.media.mediaType) && redditPostService.videoLoaded"
+          src="{{ subredditPost.media.mediaUrl }}"
+          onerror="this.style.display='none'"
+        ></video>
+      </div>
+    </div>
+
+    <p class="subreddit-post-content">{{ subredditPost.content }}</p>
+
+    <div class="subreddit-post-footer">
+      <div class="subreddit-post-footer-buttons">
+        <div class="subreddit-post-comments subreddit-post-button darken-hover" matRipple>
+          <mat-icon> chat_bubble_outline</mat-icon>
+          <span class="subreddit-post-number-and-text">
+            <small class="subreddit-post-button-number">{{ subredditPost.comments.length }}</small>
+            <small class="subreddit-post-button-text" *ngIf="subredditPost.comments.length != 1">Comments</small>
+            <small class="subreddit-post-button-text" *ngIf="subredditPost.comments.length == 1">Comment</small>
+          </span>
+        </div>
+
+        <div class="subreddit-post-award subreddit-post-button darken-hover" matRipple>
+          <mat-icon>card_giftcard</mat-icon>
+          <small class="subreddit-post-button-text">Award</small>
+        </div>
+
+        <div class="subreddit-post-share subreddit-post-button darken-hover" matRipple>
+          <mat-icon>share</mat-icon>
+          <small class="subreddit-post-button-text">Share</small>
+        </div>
+
+        <div class="subreddit-post-save subreddit-post-button darken-hover" matRipple>
+          <mat-icon>bookmark_border</mat-icon>
+          <small class="subreddit-post-button-text">Save</small>
+        </div>
+
+        <app-subreddit-post-extra-footer-buttons class="subreddit-post-save darken-hover extra-buttons" matRipple></app-subreddit-post-extra-footer-buttons>
+      </div>
+    </div>
+  </div>
+</div>

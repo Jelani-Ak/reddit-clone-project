@@ -1,37 +1,33 @@
-<div class="back-button-container">
-  test
-</div>
-
 <div class="reddit-post">
   <div class="reddit-post-left-side">
     <div class="reddit-post-votes">
       <div class="up-arrow arrows darken-hover" matRipple><mat-icon>arrow_upward</mat-icon></div>
-      <p class="reddit-post-like-count">{{ redditPost.likes }}</p>
+      <p class="reddit-post-like-count">{{ subredditPost.likes }}</p>
       <div class="down-arrow arrows darken-hover" matRipple><mat-icon>arrow_downward</mat-icon></div>
     </div>
   </div>
 
   <div class="reddit-post-right-side">
     <div class="reddit-post-details">
-      <small class="sub-reddit-name">r/{{ redditPost.subredditName }}</small>
+      <small class="sub-reddit-name">r/{{ subredditPost.subredditName }}</small>
       <small>•</small>
-      <small class="reddit-post-author">Posted by u/{{ redditPost.authorName }}</small>
-      <small class="date-of-creaion">{{ redditPost.dateOfCreation | date : 'medium' }}</small>
+      <small class="reddit-post-author">Posted by u/{{ subredditPost.authorName }}</small>
+      <small class="date-of-creaion">{{ subredditPost.dateOfCreation | date : 'medium' }}</small>
     </div>
 
     <div class="reddit-post-title-and-flair">
-      <p class="reddit-post-title">{{ redditPost.title }}</p>
-      <p class="reddit-post-flair darken-hover" [style.backgroundColor]="redditPost.redditFlair.flairColour" matRipple>
-        {{ redditPost.redditFlair.flairName }}
+      <p class="reddit-post-title" (click)="viewPost(subredditPost)">{{ subredditPost.title }}</p>
+      <p class="reddit-post-flair darken-hover" [style.backgroundColor]="subredditPost.subredditFlair.flairColour" matRipple>
+        {{ subredditPost.subredditFlair.flairName }}
       </p>
     </div>
 
-    <div *ngIf="redditPost.media" class="reddit-post-media-container">
+    <div *ngIf="subredditPost.media" class="reddit-post-media-container" (click)="viewPost(subredditPost)">
       <div class="reddit-post-media-content">
         <img
           class="reddit-post-media-image set-media-dimensions"
-          *ngIf="isAcceptableImage(redditPost.media.mediaType) && redditPostService.imageLoaded"
-          src="{{ redditPost.media.mediaUrl }}"
+          *ngIf="isAcceptableImage(subredditPost.media.mediaType) && redditPostService.imageLoaded"
+          src="{{ subredditPost.media.mediaUrl }}"
           onerror="this.style.display='none'"
         />
 
@@ -41,23 +37,25 @@
           controls
           preload="auto"
           class="reddit-post-media-video set-media-dimensions"
-          *ngIf="isAcceptableVideo(redditPost.media.mediaType) && redditPostService.videoLoaded"
-          src="{{ redditPost.media.mediaUrl }}"
+          *ngIf="isAcceptableVideo(subredditPost.media.mediaType) && redditPostService.videoLoaded"
+          src="{{ subredditPost.media.mediaUrl }}"
           onerror="this.style.display='none'"
         ></video>
       </div>
     </div>
 
-    <p class="reddit-post-content">{{ redditPost.content }}</p>
+    <p *ngIf="subredditPost.content" class="reddit-post-content" (click)="viewPost(subredditPost)">
+      {{ subredditPost.content }}
+    </p>
 
     <div class="reddit-post-footer">
       <div class="reddit-post-footer-buttons">
         <div class="reddit-post-comments reddit-post-button darken-hover" matRipple>
           <mat-icon> chat_bubble_outline</mat-icon>
           <span class="reddit-post-number-and-text">
-            <small class="reddit-post-button-number">{{ redditPost.comments.length }}</small>
-            <small class="reddit-post-button-text" *ngIf="redditPost.comments.length != 1">Comments</small>
-            <small class="reddit-post-button-text" *ngIf="redditPost.comments.length == 1">Comment</small>
+            <small class="reddit-post-button-number">{{ subredditPost.comments.length }}</small>
+            <small class="reddit-post-button-text" *ngIf="subredditPost.comments.length != 1">Comments</small>
+            <small class="reddit-post-button-text" *ngIf="subredditPost.comments.length == 1">Comment</small>
           </span>
         </div>
 
@@ -76,7 +74,10 @@
           <small class="reddit-post-button-text">Save</small>
         </div>
 
-        <app-reddit-post-extra-footer-buttons class="reddit-post-save darken-hover extra-buttons" matRipple></app-reddit-post-extra-footer-buttons>
+        <app-subreddit-post-extra-footer-buttons
+          class="reddit-post-save darken-hover extra-buttons"
+          matRipple
+        ></app-subreddit-post-extra-footer-buttons>
       </div>
     </div>
   </div>

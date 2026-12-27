@@ -1,18 +1,18 @@
 import { Component, Input } from '@angular/core';
 import { NavigationService } from 'app/core/services/navigation/navigation.service';
-import { RedditPostService } from 'app/core/services/reddit-post/reddit-post.service';
-import { RedditPost } from 'app/shared/models/reddit-post';
+import { SubredditPostService } from 'app/core/services/subreddit-post/subreddit-post.service';
+import { SubredditPost } from 'app/shared/models/subreddit/subreddit-post';
 
 @Component({
-  selector: 'app-reddit-post',
-  templateUrl: './reddit-post.component.html',
-  styleUrls: ['./reddit-post.component.css'],
+  selector: 'app-subreddit-post',
+  templateUrl: './subreddit-post.component.html',
+  styleUrls: ['./subreddit-post.component.css'],
 })
-export class RedditPostComponent {
-  @Input('reddit-post') public redditPost!: RedditPost;
+export class SubredditPostComponent {
+  @Input('subreddit-post') public subredditPost!: SubredditPost;
 
   constructor(
-    public redditPostService: RedditPostService,
+    public redditPostService: SubredditPostService,
     private navigationService: NavigationService
   ) {}
 
@@ -26,12 +26,12 @@ export class RedditPostComponent {
     return isAcceptableVideo;
   }
 
-  public viewPost(RedditPost: RedditPost) {
+  public viewPost(RedditPost: SubredditPost) {
     const queryParams = {
       subredditName: RedditPost.subredditName,
-      redditPostId: RedditPost.redditPostId,
+      subredditPostId: RedditPost.subredditPostId,
     };
 
-    this.navigationService.navigate('reddit-post', queryParams);
+    this.navigationService.navigate('subreddit-post', queryParams);
   }
 }

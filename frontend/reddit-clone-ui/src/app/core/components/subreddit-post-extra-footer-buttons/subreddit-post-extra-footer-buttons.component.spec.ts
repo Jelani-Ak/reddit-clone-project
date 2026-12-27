@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { RedditPostExtraFooterButtonsComponent } from './reddit-post-extra-footer-buttons.component';
+import { RedditPostExtraFooterButtonsComponent } from './subreddit-post-extra-footer-buttons.component';
 
 describe('RedditPostExtraFooterButtonsComponent', () => {
   let component: RedditPostExtraFooterButtonsComponent;

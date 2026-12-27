@@ -2,7 +2,7 @@ import { HttpHeaders, HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { SignInRequestDTO } from 'app/shared/models/dto/sign-in-request';
 import { SignUpRequestDTO } from 'app/shared/models/dto/sign-up-request';
-import { User } from 'app/shared/models/user';
+import { User } from 'app/shared/models/user/user';
 import { Observable } from 'rxjs';
 
 @Injectable({

@@ -23,16 +23,16 @@ import { RegistrationPageComponent } from './modules/home/pages/registration-pag
 import { ProfileButtonComponent } from './core/components/profile-button/profile-button.component';
 import { SearchButtonComponent } from './shared/components/buttons/search-button/search-button.component';
 import { FollowedSubredditsButtonComponent } from './shared/components/buttons/followed-subreddits-button/followed-subreddits-button.component';
-import { RedditPostComponent } from './shared/components/reddit-post/reddit-post.component';
+import { SubredditPostComponent } from './shared/components/subreddit-post/subreddit-post.component';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { LayoutSwitchButtonComponent } from './core/components/layout-switch-button/layout-switch-button.component';
 import { MatRippleModule } from '@angular/material/core';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { RedditPostExtraFooterButtonsComponent } from './core/components/reddit-post-extra-footer-buttons/reddit-post-extra-footer-buttons.component';
+import { RedditPostExtraFooterButtonsComponent } from './core/components/subreddit-post-extra-footer-buttons/subreddit-post-extra-footer-buttons.component';
 import { CreatePostPageComponent } from './modules/home/pages/create-post-page/create-post-page.component';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { QuillEditorComponent } from './shared/quill-editor/quill-editor.component';
-import { RedditPostPageComponent } from './modules/home/pages/reddit-post-page/reddit-post-page.component';
+import { SubredditPostPageComponent } from './modules/home/pages/subreddit-post-page/subreddit-post-page.component';
 import { SubredditSidePanelComponent } from './shared/components/subreddit-side-panel/subreddit-side-panel.component';
 import { LeftSideBarComponent } from './shared/components/left-side-bar/left-side-bar.component';
 import { HttpClientModule } from '@angular/common/http';
@@ -48,12 +48,12 @@ import { HttpClientModule } from '@angular/common/http';
     ProfileButtonComponent,
     SearchButtonComponent,
     FollowedSubredditsButtonComponent,
-    RedditPostComponent,
+    SubredditPostComponent,
     LayoutSwitchButtonComponent,
     RedditPostExtraFooterButtonsComponent,
     CreatePostPageComponent,
     QuillEditorComponent,
-    RedditPostPageComponent,
+    SubredditPostPageComponent,
     SubredditSidePanelComponent,
     LeftSideBarComponent,
   ],

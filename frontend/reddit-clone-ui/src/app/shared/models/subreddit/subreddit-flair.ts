@@ -1,6 +1,6 @@
-import { Media } from './media';
+import { Media } from '../media/media';
 
-export type RedditFlair = {
+export type SubredditFlair = {
   flairName: string;
   flairIcon: Media | undefined;
   flairColour: string;

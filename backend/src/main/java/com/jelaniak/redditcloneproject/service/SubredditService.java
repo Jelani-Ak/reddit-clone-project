@@ -10,14 +10,14 @@ import com.jelaniak.redditcloneproject.model.subreddit.SubredditMembership;
 import com.jelaniak.redditcloneproject.model.subreddit.SubredditRole;
 import com.jelaniak.redditcloneproject.repository.SubredditMembershipRepository;
 import com.jelaniak.redditcloneproject.repository.SubredditRepository;
-import org.bson.types.ObjectId;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
+import org.bson.types.ObjectId;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 
 @Service
 public class SubredditService {
@@ -119,7 +119,7 @@ public class SubredditService {
     public Subreddit findSubreddit(ObjectId subredditId) throws SubredditNotFoundException {
         return subredditRepository.findById(subredditId)
                 .orElseThrow(() -> new SubredditNotFoundException(
-                        "Failed to find Sub-Reddit with id: " + subredditId
+                        "Failed to find Subreddit with id: " + subredditId
                 ));
     }
 }

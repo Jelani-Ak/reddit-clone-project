@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { NavigationService, QueryParams } from 'app/core/services/navigation/navigation.service';
-import { RedditPostService } from 'app/core/services/reddit-post/reddit-post.service';
+import { SubredditPostService } from 'app/core/services/subreddit-post/subreddit-post.service';
 
 @Component({
   selector: 'app-home-page',
@@ -10,7 +10,7 @@ import { RedditPostService } from 'app/core/services/reddit-post/reddit-post.ser
 })
 export class HomePageComponent {
   constructor(
-    public redditPostService: RedditPostService,
+    public redditPostService: SubredditPostService,
     private navigationService: NavigationService
   ) {}
 

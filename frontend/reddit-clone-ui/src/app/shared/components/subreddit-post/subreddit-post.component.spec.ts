@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { RedditPostComponent } from './reddit-post.component';
+import { SubredditPostComponent } from './subreddit-post.component';
 
-describe('RedditPostComponent', () => {
-  let component: RedditPostComponent;
-  let fixture: ComponentFixture<RedditPostComponent>;
+describe('SubredditPostComponent', () => {
+  let component: SubredditPostComponent;
+  let fixture: ComponentFixture<SubredditPostComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ RedditPostComponent ]
+      declarations: [ SubredditPostComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(RedditPostComponent);
+    fixture = TestBed.createComponent(SubredditPostComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

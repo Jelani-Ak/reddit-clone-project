@@ -1,28 +1,28 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
-import { RedditPostService } from 'app/core/services/reddit-post/reddit-post.service';
-import { RedditPost } from 'app/shared/models/reddit-post';
+import { SubredditPostService } from 'app/core/services/subreddit-post/subreddit-post.service';
+import { SubredditPost } from 'app/shared/models/subreddit/subreddit-post';
 
 @Component({
-  selector: 'app-reddit-post-page',
-  templateUrl: './reddit-post-page.component.html',
-  styleUrls: ['./reddit-post-page.component.css'],
+  selector: 'app-subreddit-post-page',
+  templateUrl: './subreddit-post-page.component.html',
+  styleUrls: ['./subreddit-post-page.component.css'],
 })
-export class RedditPostPageComponent implements OnInit {
-  public redditPost!: RedditPost;
+export class SubredditPostPageComponent implements OnInit {
+  public subredditPost!: SubredditPost;
 
   constructor(
     private activatedRoute: ActivatedRoute,
-    public redditPostService: RedditPostService
+    public redditPostService: SubredditPostService
   ) {}
 
   public ngOnInit(): void {
     this.activatedRoute.queryParams.subscribe((queryParams: Params) => {
       const foundRedditPost = this.redditPostService.redditPosts.find(
-        (redditPost) => redditPost.redditPostId == queryParams['redditPostId']
+        (subredditPost) => subredditPost.subredditPostId == queryParams['subredditPostId']
       );
 
-      if (foundRedditPost) this.redditPost = foundRedditPost;
+      if (foundRedditPost) this.subredditPost = foundRedditPost;
     });
   }
 

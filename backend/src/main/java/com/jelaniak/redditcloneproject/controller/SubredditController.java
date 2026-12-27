@@ -21,17 +21,17 @@ public class SubredditController {
         this.subredditService = subredditService;
     }
 
-    @PostMapping(value = "sub-reddit")
+    @PostMapping(value = "subreddit")
     public ResponseEntity<ObjectId> createSubreddit(@RequestBody CreateSubredditRequest data) throws SubredditAlreadyExistsException {
         return new ResponseEntity<>(subredditService.createSubreddit(data), HttpStatus.CREATED);
     }
 
-    @DeleteMapping(value = "sub-reddit")
+    @DeleteMapping(value = "subreddit")
     public ResponseEntity<String> deleteSubreddit(@RequestBody DeleteSubredditRequest data) throws SubredditNotFoundException {
         return new ResponseEntity<>(subredditService.deleteSubreddit(data.subredditId(), data.userId()), HttpStatus.OK);
     }
 
-    @GetMapping("sub-reddit/{subredditId}")
+    @GetMapping("subreddit/{subredditId}")
     public ResponseEntity<SubredditResponse> getSubreddit(@PathVariable ObjectId subredditId) throws SubredditNotFoundException {
         return ResponseEntity.ok(subredditService.getSubreddit(subredditId));
     }

@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
-import { RedditPost } from 'app/shared/models/reddit-post';
+import { SubredditPost } from 'app/shared/models/subreddit/subreddit-post';
 
 @Injectable({
   providedIn: 'root',
 })
-export class RedditPostService {
+export class SubredditPostService {
   public imageLoaded: boolean = false;
   public videoLoaded: boolean = false;
-  public redditPosts: RedditPost[] = [];
+  public redditPosts: SubredditPost[] = [];
 
   constructor() {
     this.setupPlaceholders();
@@ -38,7 +38,7 @@ export class RedditPostService {
   private setupPlaceholders() {
     for (let index = 0; index < 10; index++) {
       this.redditPosts.push({
-        redditPostId: `${index} ID`,
+        subredditPostId: `${index} ID`,
         subredditName: `SUBREDDIT TITLE ${index}`,
         authorId: `AUTHOR ID ${index}`,
         authorName: `AUTHOR NAME ${index}`,
@@ -50,8 +50,8 @@ export class RedditPostService {
         },
         title: `TITLE ${index}`,
         content: `CONTENT ${index}`,
-        redditFlair: {
-          flairName: `REDDIT FLAIR ${index}`,
+        subredditFlair: {
+          flairName: `SUBREDDIT FLAIR ${index}`,
           flairIcon: undefined,
           flairColour: `#FFFFFF`,
         },

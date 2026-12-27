@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { RedditPostService } from './reddit-post.service';
+import { SubredditPostService } from './subreddit-post.service';
 
-describe('RedditPostService', () => {
-  let service: RedditPostService;
+describe('SubredditPostService', () => {
+  let service: SubredditPostService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(RedditPostService);
+    service = TestBed.inject(SubredditPostService);
   });
 
   it('should be created', () => {
