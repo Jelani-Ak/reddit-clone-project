@@ -17,7 +17,7 @@ import java.util.Objects;
         def = "{'userId': 1, 'subredditId': 1}",
         unique = true
 )
-@Document(value = "subreddit-membership")
+@Document(value = "membership")
 public class SubredditMembership {
 
     //<editor-fold desc="Fields">

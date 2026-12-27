@@ -9,4 +9,6 @@ import org.springframework.stereotype.Repository;
 public interface SubredditRepository extends MongoRepository<Subreddit, ObjectId> {
 
     boolean existsBySubredditName(String subredditName);
+
+    boolean existsBySubredditId(ObjectId subredditId);
 }

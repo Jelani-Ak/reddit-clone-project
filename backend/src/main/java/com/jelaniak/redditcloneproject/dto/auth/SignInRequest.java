@@ -1,6 +1,6 @@
 package com.jelaniak.redditcloneproject.dto.auth;
 
-public record SignInRequestDTO(
+public record SignInRequest(
         String username,
         String password
 ) {

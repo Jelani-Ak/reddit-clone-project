@@ -16,11 +16,13 @@ public interface SubredditMembershipRepository extends MongoRepository<Subreddit
 
     List<SubredditMembership> findBySubredditId(ObjectId subredditId);
 
+    boolean existsByUserIdAndSubredditId(ObjectId userId, ObjectId subredditId);
+
     boolean existsBySubredditIdAndUserIdAndSubredditRoleIn(
             ObjectId subredditId,
             ObjectId userId,
             Collection<SubredditRole> roles
     );
 
-    Optional<SubredditMembership> findByUserIdAndSubredditId(ObjectId userId, ObjectId subredditId);
+    Optional<SubredditMembership> findBySubredditIdAndUserId(ObjectId subredditId, ObjectId userId);
 }

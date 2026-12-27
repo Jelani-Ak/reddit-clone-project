@@ -12,7 +12,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
-@Document(value = "subreddit-post")
+@Document(value = "post")
 public class SubredditPost {
 
     //<editor-fold desc="Fields">

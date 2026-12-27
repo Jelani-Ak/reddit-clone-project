@@ -1,6 +1,8 @@
 package com.jelaniak.redditcloneproject.exception.global;
 
+import com.jelaniak.redditcloneproject.exception.subreddit.SubredditMemberAlreadyExistsException;
 import com.jelaniak.redditcloneproject.exception.subreddit.SubredditAlreadyExistsException;
+import com.jelaniak.redditcloneproject.exception.subreddit.SubredditMembershipNotFoundException;
 import com.jelaniak.redditcloneproject.exception.subreddit.SubredditNotFoundException;
 import com.jelaniak.redditcloneproject.exception.user.*;
 import org.springframework.http.HttpStatus;
@@ -18,6 +20,24 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity
                 .status(HttpStatus.CONFLICT)
+                .body(exception.getMessage());
+    }
+
+    @ExceptionHandler(SubredditMemberAlreadyExistsException.class)
+    public ResponseEntity<String> handleSubredditMemberAlreadyExistsException(
+            SubredditMemberAlreadyExistsException exception) {
+
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(exception.getMessage());
+    }
+
+    @ExceptionHandler(SubredditMembershipNotFoundException.class)
+    public ResponseEntity<String> handleSubredditMembershipNotFoundException(
+            SubredditMembershipNotFoundException exception) {
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
                 .body(exception.getMessage());
     }
 

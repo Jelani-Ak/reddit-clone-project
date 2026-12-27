@@ -2,28 +2,33 @@ package com.jelaniak.redditcloneproject.service;
 
 import com.jelaniak.redditcloneproject.dto.request.CreateSubredditRequest;
 import com.jelaniak.redditcloneproject.dto.request.EditSubredditRequest;
-import com.jelaniak.redditcloneproject.dto.response.SubredditResponse;
+import com.jelaniak.redditcloneproject.dto.response.*;
+import com.jelaniak.redditcloneproject.exception.subreddit.SubredditMemberAlreadyExistsException;
 import com.jelaniak.redditcloneproject.exception.subreddit.SubredditAlreadyExistsException;
+import com.jelaniak.redditcloneproject.exception.subreddit.SubredditMembershipNotFoundException;
 import com.jelaniak.redditcloneproject.exception.subreddit.SubredditNotFoundException;
+import com.jelaniak.redditcloneproject.exception.user.UserNotFoundException;
 import com.jelaniak.redditcloneproject.model.subreddit.Subreddit;
 import com.jelaniak.redditcloneproject.model.subreddit.SubredditMembership;
 import com.jelaniak.redditcloneproject.model.subreddit.SubredditRole;
 import com.jelaniak.redditcloneproject.repository.SubredditMembershipRepository;
 import com.jelaniak.redditcloneproject.repository.SubredditRepository;
+import org.bson.types.ObjectId;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
-import org.bson.types.ObjectId;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 
 @Service
 public class SubredditService {
-
-    private final SubredditRepository subredditRepository;
-    private final SubredditMembershipRepository subredditMembershipRepository;
 
     private static final Set<SubredditRole> MODERATOR_ROLES = EnumSet.of(
             SubredditRole.SUBREDDIT_MODERATOR,
@@ -31,9 +36,15 @@ public class SubredditService {
             SubredditRole.SUBREDDIT_OWNER
     );
 
+    private final UserService userService;
+    private final SubredditRepository subredditRepository;
+    private final SubredditMembershipRepository subredditMembershipRepository;
+
     public SubredditService(
+            UserService userService,
             SubredditRepository subredditRepository,
             SubredditMembershipRepository subredditMembershipRepository) {
+        this.userService = userService;
         this.subredditRepository = subredditRepository;
         this.subredditMembershipRepository = subredditMembershipRepository;
     }
@@ -69,37 +80,40 @@ public class SubredditService {
     }
 
     @Transactional
-    public ObjectId createSubreddit(CreateSubredditRequest createSubredditRequest) throws SubredditAlreadyExistsException {
-        if (subredditRepository.existsBySubredditName(createSubredditRequest.subredditName())) {
+    public ObjectId createSubreddit(CreateSubredditRequest createSubredditRequest) throws SubredditAlreadyExistsException, UserNotFoundException {
+        if (!userService.existsByUserId(createSubredditRequest.userId()))
+            throw new UserNotFoundException("Failed to find User with Id: " + createSubredditRequest.userId());
+
+        if (subredditRepository.existsBySubredditName(createSubredditRequest.subredditName()))
             throw new SubredditAlreadyExistsException("Subreddit name already exists");
-        }
+
 
         Subreddit subreddit = new Subreddit.Builder()
                 .subredditName(createSubredditRequest.subredditName())
+                .subredditDescription(createSubredditRequest.subredditDescription())
                 .build();
 
         subredditRepository.save(subreddit);
 
-        SubredditMembership membership = new SubredditMembership.Builder()
-                .userId(createSubredditRequest.userId())
-                .subredditRole(SubredditRole.SUBREDDIT_OWNER)
-                .subredditId(subreddit.getSubredditId())
-                .build();
-
-        subredditMembershipRepository.save(membership);
+        subredditMembershipRepository.save(
+                createMembership(
+                        createSubredditRequest.userId(),
+                        subreddit.getSubredditId(),
+                        SubredditRole.SUBREDDIT_OWNER
+                ));
 
         return subreddit.getSubredditId();
     }
 
     public String deleteSubreddit(ObjectId subredditId, ObjectId userId) throws SubredditNotFoundException {
         Subreddit subreddit = findSubreddit(subredditId);
-        List<SubredditRole> roles = List.of(
-                SubredditRole.SUBREDDIT_MODERATOR,
-                SubredditRole.SUBREDDIT_ADMIN,
-                SubredditRole.SUBREDDIT_OWNER
-        );
 
-        boolean isPermittedUser = subredditMembershipRepository.existsBySubredditIdAndUserIdAndSubredditRoleIn(subredditId, userId, roles);
+        boolean isPermittedUser =
+                subredditMembershipRepository.existsBySubredditIdAndUserIdAndSubredditRoleIn(
+                        subredditId,
+                        userId,
+                        MODERATOR_ROLES
+                );
         if (!isPermittedUser) return "You do not have permission to delete this Subreddit";
 
         subredditRepository.delete(subreddit);
@@ -116,10 +130,103 @@ public class SubredditService {
         return subredditRepository.save(subreddit).getSubredditId();
     }
 
-    public Subreddit findSubreddit(ObjectId subredditId) throws SubredditNotFoundException {
+    private Subreddit findSubreddit(ObjectId subredditId) throws SubredditNotFoundException {
         return subredditRepository.findById(subredditId)
                 .orElseThrow(() -> new SubredditNotFoundException(
                         "Failed to find Subreddit with id: " + subredditId
                 ));
+    }
+
+    private SubredditMembership findMembership(ObjectId subredditId, ObjectId userId) throws SubredditMembershipNotFoundException {
+        return subredditMembershipRepository.findBySubredditIdAndUserId(subredditId, userId)
+                .orElseThrow(() -> new SubredditMembershipNotFoundException(
+                        "Failed to find membership with UserId: " + userId + "and SubredditId: " +subredditId
+                ));
+    }
+
+    private SubredditMembership createMembership(
+            ObjectId userId,
+            ObjectId subredditId,
+            SubredditRole role
+    ) {
+        return new SubredditMembership.Builder()
+                .userId(userId)
+                .subredditId(subredditId)
+                .subredditRole(role)
+                .build();
+    }
+
+    private boolean userIsAMemberOfSubreddit(ObjectId subredditId, ObjectId userId) {
+        return subredditMembershipRepository.existsByUserIdAndSubredditId(userId, subredditId);
+    }
+
+    public Page<SubredditSummaryResponse> getAllSubreddits() {
+        Pageable pageable = PageRequest.of(0, 10, Sort.by("subredditName").ascending());
+
+        return subredditRepository.findAll(pageable)
+                .map(subreddit -> new SubredditSummaryResponse(
+                        subreddit.getSubredditId(),
+                        subreddit.getSubredditName(),
+                        subreddit.getSubredditIcon(),
+                        subreddit.getSubredditBanner()
+                ));
+    }
+
+    // Not in use at the moment
+    public Page<SubredditSummaryResponse> getAllSubredditsAsCustomPageable(int page, int size) {
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("subredditName").ascending()
+        );
+
+        return subredditRepository.findAll(pageable)
+                .map(subreddit -> new SubredditSummaryResponse(
+                        subreddit.getSubredditId(),
+                        subreddit.getSubredditName(),
+                        subreddit.getSubredditIcon(),
+                        subreddit.getSubredditBanner()
+                ));
+    }
+
+    public JoinSubredditResponse joinSubreddit(ObjectId subredditId, ObjectId userId)
+            throws SubredditNotFoundException, UserNotFoundException, SubredditMemberAlreadyExistsException {
+        Subreddit subreddit = findSubreddit(subredditId);
+
+        if (!userService.existsByUserId(userId))
+            throw new UserNotFoundException("Failed to find User with Id: " + userId);
+
+        if (userIsAMemberOfSubreddit(subredditId, userId))
+            throw new SubredditMemberAlreadyExistsException("Failed to join. You are a member of this Subreddit already");
+
+        subredditMembershipRepository.save(
+                createMembership(
+                        userId,
+                        subredditId,
+                        SubredditRole.SUBREDDIT_USER
+                ));
+
+        return new JoinSubredditResponse(
+                subreddit.getSubredditId(),
+                subreddit.getSubredditName(),
+                "You have joined " + subreddit.getSubredditName() + " successfully"
+        );
+    }
+
+    public LeaveSubredditResponse leaveSubreddit(ObjectId subredditId, ObjectId userId)
+            throws SubredditNotFoundException, UserNotFoundException, SubredditMembershipNotFoundException {
+        Subreddit subreddit = findSubreddit(subredditId);
+        SubredditMembership membership = findMembership(subredditId, userId);
+
+        if (!userService.existsByUserId(userId))
+            throw new UserNotFoundException("Failed to find User with Id: " + userId);
+
+        subredditMembershipRepository.delete(membership);
+
+        return new LeaveSubredditResponse(
+                subreddit.getSubredditId(),
+                subreddit.getSubredditName(),
+                "You have left " + subreddit.getSubredditName() + " successfully"
+        );
     }
 }

@@ -1,8 +1,10 @@
 package com.jelaniak.redditcloneproject.service;
 
 import com.jelaniak.redditcloneproject.dto.auth.AuthenticationResponse;
-import com.jelaniak.redditcloneproject.dto.auth.SignInRequestDTO;
-import com.jelaniak.redditcloneproject.dto.auth.SignUpRequestDTO;
+import com.jelaniak.redditcloneproject.dto.auth.SignInRequest;
+import com.jelaniak.redditcloneproject.dto.auth.SignUpRequest;
+import com.jelaniak.redditcloneproject.exception.user.EmailAlreadyExistsException;
+import com.jelaniak.redditcloneproject.exception.user.UserAlreadyExistsException;
 import com.jelaniak.redditcloneproject.model.user.User;
 import com.jelaniak.redditcloneproject.repository.UserRepository;
 import com.jelaniak.redditcloneproject.security.JwtService;
@@ -34,12 +36,12 @@ public class AuthenticationService {
         this.authenticationManager = authenticationManager;
     }
 
-    public void register(SignUpRequestDTO request) {
+    public void register(SignUpRequest request) throws UserAlreadyExistsException, EmailAlreadyExistsException {
         boolean userExists = userRepository.existsByUsername(request.username());
-        if (userExists) throw new IllegalArgumentException("Username is already taken");
+        if (userExists) throw new UserAlreadyExistsException("Username is already taken");
 
         boolean emailExists = userRepository.existsByEmail(request.email());
-        if (emailExists) throw new IllegalArgumentException("Email is already registered");
+        if (emailExists) throw new EmailAlreadyExistsException("Email is already registered");
 
         User user = new User.Builder()
                 .username(request.username())
@@ -51,7 +53,7 @@ public class AuthenticationService {
         userRepository.save(user);
     }
 
-    public AuthenticationResponse login(SignInRequestDTO request) {
+    public AuthenticationResponse login(SignInRequest request) {
 
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(

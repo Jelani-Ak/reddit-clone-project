@@ -2,8 +2,10 @@ package com.jelaniak.redditcloneproject.controller;
 
 
 import com.jelaniak.redditcloneproject.dto.auth.AuthenticationResponse;
-import com.jelaniak.redditcloneproject.dto.auth.SignInRequestDTO;
-import com.jelaniak.redditcloneproject.dto.auth.SignUpRequestDTO;
+import com.jelaniak.redditcloneproject.dto.auth.SignInRequest;
+import com.jelaniak.redditcloneproject.dto.auth.SignUpRequest;
+import com.jelaniak.redditcloneproject.exception.user.EmailAlreadyExistsException;
+import com.jelaniak.redditcloneproject.exception.user.UserAlreadyExistsException;
 import com.jelaniak.redditcloneproject.service.AuthenticationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -26,14 +28,14 @@ public class AuthenticationController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<Void> register(@RequestBody SignUpRequestDTO request) {
+    public ResponseEntity<Void> register(@RequestBody SignUpRequest request) throws EmailAlreadyExistsException, UserAlreadyExistsException {
         authenticationService.register(request);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @PostMapping("/login")
     public ResponseEntity<AuthenticationResponse> login(
-            @RequestBody SignInRequestDTO request
+            @RequestBody SignInRequest request
     ) {
         AuthenticationResponse response = authenticationService.login(request);
 

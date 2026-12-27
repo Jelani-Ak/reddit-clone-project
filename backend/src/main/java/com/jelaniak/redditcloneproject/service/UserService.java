@@ -28,4 +28,8 @@ public class UserService {
 
         return user;
     }
+
+    public boolean existsByUserId(ObjectId userId) {
+        return userRepository.existsById(userId);
+    }
 }
