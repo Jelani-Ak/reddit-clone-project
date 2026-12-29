@@ -26,6 +26,12 @@ import java.util.*;
 @Service
 public class SubredditService {
 
+    private static final Set<SubredditRole> ROLES_BELOW_OWNER = EnumSet.of(
+            SubredditRole.SUBREDDIT_USER,
+            SubredditRole.SUBREDDIT_MODERATOR,
+            SubredditRole.SUBREDDIT_ADMIN
+    );
+
     private static final Set<SubredditRole> MODERATOR_ROLES = EnumSet.of(
             SubredditRole.SUBREDDIT_MODERATOR,
             SubredditRole.SUBREDDIT_ADMIN,
@@ -252,7 +258,7 @@ public class SubredditService {
     public SubredditMemberResponse updateMemberRole(
             ObjectId actorId,
             SubredditMemberRequest request
-    ) throws SubredditMembershipNotFoundException, InsufficientPermissionsException {
+    ) throws SubredditMembershipNotFoundException, InsufficientPermissionsException, OwnershipTransferRequiredException {
 
         SubredditMembership actorMembership = findMembership(
                 request.subredditId(),
@@ -261,7 +267,9 @@ public class SubredditService {
 
         validateRoleChange(
                 actorMembership.getSubredditRole(),
-                request.targetRequestedRole()
+                request.targetRequestedRole(),
+                actorId,
+                request.targetUserId()
         );
 
         SubredditMembership targetMembership = findMembership(
@@ -321,8 +329,10 @@ public class SubredditService {
 
     private void validateRoleChange(
             SubredditRole actorRole,
-            SubredditRole targetRequestedRole
-    ) throws InsufficientPermissionsException {
+            SubredditRole targetRequestedRole,
+            ObjectId actorId,
+            ObjectId targetUserId
+    ) throws InsufficientPermissionsException, OwnershipTransferRequiredException {
         if (actorRole == SubredditRole.SUBREDDIT_USER) {
             throw new InsufficientPermissionsException(
                     "You are not permitted to change roles"
@@ -333,6 +343,21 @@ public class SubredditService {
                 && ADMIN_ROLES.contains(targetRequestedRole)) {
             throw new InsufficientPermissionsException(
                     "You are not permitted to assign this role"
+            );
+        }
+
+        if (actorRole == SubredditRole.SUBREDDIT_ADMIN
+                && targetRequestedRole == SubredditRole.SUBREDDIT_OWNER) {
+            throw new InsufficientPermissionsException(
+                    "You are not permitted to assign this role"
+            );
+        }
+
+        if (actorRole == SubredditRole.SUBREDDIT_OWNER
+                && actorId == targetUserId
+                && ROLES_BELOW_OWNER.contains(targetRequestedRole)) {
+            throw new OwnershipTransferRequiredException(
+                    "You cannot demote yourself without transferring ownership"
             );
         }
     }

@@ -19,6 +19,15 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.UNAUTHORIZED)
                 .body(exception.getMessage());
     }
+
+    @ExceptionHandler(OwnershipTransferRequiredException.class)
+    public ResponseEntity<String> handleOwnershipTransferRequiredException(
+            OwnershipTransferRequiredException exception) {
+
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(exception.getMessage());
+    }
     //</editor-fold>
 
     //<editor-fold desc="Subreddit Exceptions">

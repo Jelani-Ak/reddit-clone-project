@@ -72,7 +72,7 @@ public class SubredditController {
 
     @PutMapping(value = "users/{actorId}/subreddits/update-role")
     public ResponseEntity<SubredditMemberResponse> updateMemberRole(@PathVariable ObjectId actorId, @RequestBody SubredditMemberRequest request)
-            throws SubredditMembershipNotFoundException, InsufficientPermissionsException {
+            throws SubredditMembershipNotFoundException, InsufficientPermissionsException, OwnershipTransferRequiredException {
         return new ResponseEntity<>(subredditService.updateMemberRole(actorId, request), HttpStatus.OK);
     }
 
