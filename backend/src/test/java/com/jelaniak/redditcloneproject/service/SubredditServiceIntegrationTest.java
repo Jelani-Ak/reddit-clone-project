@@ -6,7 +6,6 @@ import com.jelaniak.redditcloneproject.model.subreddit.SubredditMembership;
 import com.jelaniak.redditcloneproject.repository.SubredditMembershipRepository;
 import com.jelaniak.redditcloneproject.repository.SubredditRepository;
 import org.bson.types.ObjectId;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -35,12 +34,15 @@ class SubredditServiceIntegrationTest {
 
     @BeforeEach
     void setUp() {
-        subredditRepository.deleteAll();
-        subredditMembershipRepository.deleteAll();
+        clearTestDatabase();
     }
     
-    @AfterAll
+    @AfterEach
     void tearDown() {
+        clearTestDatabase();
+    }
+
+    private void clearTestDatabase() {
         subredditRepository.deleteAll();
         subredditMembershipRepository.deleteAll();
     }

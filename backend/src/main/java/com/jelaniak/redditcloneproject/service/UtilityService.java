@@ -9,7 +9,8 @@ import java.time.format.DateTimeFormatter;
 public class UtilityService {
 
     public String getTimeNow() {
-        String timeNow = "[" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss")) + "]";
-        return timeNow;
+        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
+
+        return "[" + timestamp + "]";
     }
 }

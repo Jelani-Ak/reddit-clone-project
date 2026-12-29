@@ -280,7 +280,7 @@ public class SubredditService {
     }
 
     @Transactional
-    public void transferOwnership(
+    public TransferOwnershipResponse transferOwnership(
             ObjectId currentOwnerId,
             TransferOwnershipRequest request
     ) throws SubredditMembershipNotFoundException, InsufficientPermissionsException {
@@ -309,6 +309,13 @@ public class SubredditService {
 
         subredditMembershipRepository.saveAll(
                 List.of(currentOwner, newOwner)
+        );
+
+        return new TransferOwnershipResponse(
+                currentOwnerId,
+                request.newOwnerId(),
+                newOwner.getSubredditRole(),
+                "Successfully transferred ownership from " + currentOwner + " to " + request.newOwnerId()
         );
     }
 

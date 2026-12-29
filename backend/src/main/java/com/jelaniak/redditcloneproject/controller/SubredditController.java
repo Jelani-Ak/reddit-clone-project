@@ -65,7 +65,8 @@ public class SubredditController {
     }
 
     @GetMapping(value = "users/{userId}/subreddits")
-    public ResponseEntity<List<SubredditLeftSideBarSummaryResponse>> getUserSubreddits(@PathVariable ObjectId userId) throws UserNotFoundException {
+    public ResponseEntity<List<SubredditLeftSideBarSummaryResponse>> getUserSubreddits(@PathVariable ObjectId userId)
+            throws UserNotFoundException {
         return new ResponseEntity<>(subredditService.getUserSubreddits(userId), HttpStatus.OK);
     }
 
@@ -73,5 +74,11 @@ public class SubredditController {
     public ResponseEntity<SubredditMemberResponse> updateMemberRole(@PathVariable ObjectId actorId, @RequestBody SubredditMemberRequest request)
             throws SubredditMembershipNotFoundException, InsufficientPermissionsException {
         return new ResponseEntity<>(subredditService.updateMemberRole(actorId, request), HttpStatus.OK);
+    }
+
+    @PutMapping(value = "users/{currentOwnerId}/subreddits/transfer-ownership")
+    public ResponseEntity<TransferOwnershipResponse> transferOwnership(@PathVariable ObjectId currentOwnerId, @RequestBody TransferOwnershipRequest request)
+            throws SubredditMembershipNotFoundException, InsufficientPermissionsException {
+        return new ResponseEntity<>(subredditService.transferOwnership(currentOwnerId, request), HttpStatus.OK);
     }
 }
