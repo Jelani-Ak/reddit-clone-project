@@ -10,9 +10,7 @@ import com.jelaniak.redditcloneproject.exception.subreddit.SubredditMembershipNo
 import com.jelaniak.redditcloneproject.model.subreddit.SubredditMembership;
 import com.jelaniak.redditcloneproject.model.subreddit.SubredditRole;
 import com.jelaniak.redditcloneproject.repository.SubredditMembershipRepository;
-import com.jelaniak.redditcloneproject.repository.SubredditRepository;
 import org.bson.types.ObjectId;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -25,24 +23,19 @@ import org.springframework.test.context.ActiveProfiles;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
 @ActiveProfiles("test")
 @ExtendWith(MockitoExtension.class)
-class SubredditServiceUnitTest {
+class SubredditMembershipServiceUnitTest {
 
     @Mock
     private SubredditMembershipRepository subredditMembershipRepository;
 
-    @Mock
-    private SubredditRepository subredditRepository;
-
-    @Mock
-    private UserService userService;
-
     @InjectMocks
-    private SubredditService subredditService;
+    private SubredditMembershipService subredditMembershipService;
 
     @ParameterizedTest
     @CsvSource({
@@ -76,7 +69,7 @@ class SubredditServiceUnitTest {
 
         InsufficientPermissionsException exception = assertThrows(
                 InsufficientPermissionsException.class,
-                () -> subredditService.updateMemberRole(actorId, request)
+                () -> subredditMembershipService.updateMemberRole(actorId, request)
         );
 
         System.out.println(exception.getMessage());
@@ -138,7 +131,7 @@ class SubredditServiceUnitTest {
                 targetRequestedRole
         );
 
-        SubredditMemberResponse response = subredditService.updateMemberRole(actorId, request);
+        SubredditMemberResponse response = subredditMembershipService.updateMemberRole(actorId, request);
 
         assertEquals(targetUserId, response.userId());
         assertEquals(targetRequestedRole, response.requestedRole());
@@ -153,7 +146,7 @@ class SubredditServiceUnitTest {
             "SUBREDDIT_ADMIN, SUBREDDIT_USER",
             "SUBREDDIT_ADMIN, SUBREDDIT_MODERATOR"
     })
-    void updateMemberRole_shouldPass_whenNonOwnerDemotesThemselves(
+    void updateMemberRole_shouldPass_whenRolesBelowOwnerDemoteThemselves(
             SubredditRole actorRole, SubredditRole targetRequestedRole)
             throws SubredditMembershipNotFoundException, InsufficientPermissionsException, OwnershipTransferRequiredException {
 
@@ -175,7 +168,7 @@ class SubredditServiceUnitTest {
                 targetRequestedRole
         );
 
-        SubredditMemberResponse response = subredditService.updateMemberRole(actorId, request);
+        SubredditMemberResponse response = subredditMembershipService.updateMemberRole(actorId, request);
 
         assertEquals(targetUserId, response.userId());
         assertEquals(targetRequestedRole, response.requestedRole());
@@ -190,7 +183,7 @@ class SubredditServiceUnitTest {
             "SUBREDDIT_OWNER, SUBREDDIT_MODERATOR",
             "SUBREDDIT_OWNER, SUBREDDIT_ADMIN"
     })
-    void updateMemberRole_shouldThrowException_whenOwnerDemotesThemselves(
+    void updateMemberRole_shouldThrowException_whenOwnerDemotesThemself(
             SubredditRole actorRole, SubredditRole targetRequestedRole) {
 
         ObjectId subredditId = new ObjectId();
@@ -213,7 +206,7 @@ class SubredditServiceUnitTest {
 
         OwnershipTransferRequiredException exception = assertThrows(
                 OwnershipTransferRequiredException.class,
-                () -> subredditService.updateMemberRole(actorId, request)
+                () -> subredditMembershipService.updateMemberRole(actorId, request)
         );
 
         System.out.println(exception.getMessage());
@@ -256,7 +249,7 @@ class SubredditServiceUnitTest {
 
         assertThrows(
                 InsufficientPermissionsException.class,
-                () -> subredditService.transferOwnership(currentOwnerId, request)
+                () -> subredditMembershipService.transferOwnership(currentOwnerId, request)
         );
 
         verify(subredditMembershipRepository, never())
@@ -300,7 +293,7 @@ class SubredditServiceUnitTest {
                 newOwnerId
         );
 
-        TransferOwnershipResponse response = subredditService.transferOwnership(actorId, request);
+        TransferOwnershipResponse response = subredditMembershipService.transferOwnership(actorId, request);
 
         assertEquals(newOwnerId, response.newOwnerId());
         assertEquals(SubredditRole.SUBREDDIT_OWNER, newOwnerMembership.getSubredditRole());

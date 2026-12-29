@@ -4,6 +4,7 @@ import com.jelaniak.redditcloneproject.dto.request.*;
 import com.jelaniak.redditcloneproject.dto.response.*;
 import com.jelaniak.redditcloneproject.exception.subreddit.*;
 import com.jelaniak.redditcloneproject.exception.user.UserNotFoundException;
+import com.jelaniak.redditcloneproject.service.SubredditMembershipService;
 import com.jelaniak.redditcloneproject.service.SubredditService;
 import org.bson.types.ObjectId;
 import org.springframework.data.domain.Page;
@@ -18,9 +19,13 @@ import java.util.List;
 public class SubredditController {
 
     private final SubredditService subredditService;
+    private final SubredditMembershipService subredditMembershipService;
 
-    public SubredditController(SubredditService subredditService) {
+    public SubredditController(
+            SubredditService subredditService,
+            SubredditMembershipService subredditMembershipService) {
         this.subredditService = subredditService;
+        this.subredditMembershipService = subredditMembershipService;
     }
 
     @PostMapping(value = "subreddit")
@@ -73,12 +78,12 @@ public class SubredditController {
     @PutMapping(value = "users/{actorId}/subreddits/update-role")
     public ResponseEntity<SubredditMemberResponse> updateMemberRole(@PathVariable ObjectId actorId, @RequestBody SubredditMemberRequest request)
             throws SubredditMembershipNotFoundException, InsufficientPermissionsException, OwnershipTransferRequiredException {
-        return new ResponseEntity<>(subredditService.updateMemberRole(actorId, request), HttpStatus.OK);
+        return new ResponseEntity<>(subredditMembershipService.updateMemberRole(actorId, request), HttpStatus.OK);
     }
 
     @PutMapping(value = "users/{currentOwnerId}/subreddits/transfer-ownership")
     public ResponseEntity<TransferOwnershipResponse> transferOwnership(@PathVariable ObjectId currentOwnerId, @RequestBody TransferOwnershipRequest request)
             throws SubredditMembershipNotFoundException, InsufficientPermissionsException {
-        return new ResponseEntity<>(subredditService.transferOwnership(currentOwnerId, request), HttpStatus.OK);
+        return new ResponseEntity<>(subredditMembershipService.transferOwnership(currentOwnerId, request), HttpStatus.OK);
     }
 }
