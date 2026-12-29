@@ -10,7 +10,7 @@ export type SubredditPost = {
   media: Media | undefined;
   title: string;
   content: string;
-  subredditFlair: SubredditFlair;
+  subredditPostFlair: SubredditFlair;
   likes: number;
   dislikes: number;
   dateOfCreation: Date;

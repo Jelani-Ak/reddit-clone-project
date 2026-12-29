@@ -1,8 +1,8 @@
 package com.jelaniak.redditcloneproject.service;
 
-import com.jelaniak.redditcloneproject.dto.request.CreateSubredditRequest;
-import com.jelaniak.redditcloneproject.dto.request.EditSubredditRequest;
-import com.jelaniak.redditcloneproject.dto.response.*;
+import com.jelaniak.redditcloneproject.dto.request.subreddit.CreateSubredditRequest;
+import com.jelaniak.redditcloneproject.dto.request.subreddit.EditSubredditRequest;
+import com.jelaniak.redditcloneproject.dto.response.subreddit.*;
 import com.jelaniak.redditcloneproject.exception.subreddit.SubredditAlreadyExistsException;
 import com.jelaniak.redditcloneproject.exception.subreddit.SubredditMemberAlreadyExistsException;
 import com.jelaniak.redditcloneproject.exception.subreddit.SubredditMembershipNotFoundException;
@@ -11,6 +11,7 @@ import com.jelaniak.redditcloneproject.exception.user.UserNotFoundException;
 import com.jelaniak.redditcloneproject.model.subreddit.Subreddit;
 import com.jelaniak.redditcloneproject.model.subreddit.SubredditMembership;
 import com.jelaniak.redditcloneproject.model.subreddit.SubredditRole;
+import com.jelaniak.redditcloneproject.model.user.User;
 import com.jelaniak.redditcloneproject.repository.SubredditRepository;
 import org.bson.types.ObjectId;
 import org.springframework.data.domain.Page;
@@ -20,9 +21,11 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import static com.jelaniak.redditcloneproject.model.subreddit.SubredditRole.MODERATOR_ROLES;
 
@@ -47,29 +50,49 @@ public class SubredditService {
             throws SubredditNotFoundException {
         Subreddit subreddit = findSubreddit(subredditId);
 
-        List<SubredditMembership> subredditMembership =
-                subredditMembershipService.findBySubredditId(subredditId);
+        long memberCount = subredditMembershipService.countMembers(subredditId);
 
-        List<ObjectId> members = new ArrayList<>();
-        List<ObjectId> moderators = new ArrayList<>();
+        List<SubredditMembership> moderatorMemberships =
+                subredditMembershipService.findModerators(subredditId);
 
-        for (SubredditMembership membership : subredditMembership) {
-            SubredditRole role = membership.getSubredditRole();
-            ObjectId userId = membership.getUserId();
+        List<ObjectId> moderatorIds = moderatorMemberships.stream()
+                .map(SubredditMembership::getUserId)
+                .toList();
 
-            if (role == SubredditRole.SUBREDDIT_USER) {
-                members.add(userId);
-            } else if (MODERATOR_ROLES.contains(role)) {
-                moderators.add(userId);
-            }
-        }
+        Map<ObjectId, User> moderatorsById = moderatorIds.isEmpty()
+                ? Collections.emptyMap()
+                : userService.findAllByUserIds(moderatorIds)
+                        .stream()
+                        .collect(Collectors.toMap(User::getUserId, Function.identity()));
+
+        List<SubredditModeratorResponse> moderators = moderatorMemberships.stream()
+                .map(membership -> {
+                    User user = moderatorsById.get(membership.getUserId());
+
+                    if (user == null) {
+                        throw new IllegalStateException(
+                                "Moderator membership references a missing user: "
+                                        + membership.getUserId()
+                        );
+                    }
+
+                    return new SubredditModeratorResponse(
+                            user.getUserId(),
+                            user.getDisplayName(),
+                            membership.getSubredditRole(),
+                            user.getUserAvatar()
+                    );
+                })
+                .toList();
 
         return new SubredditResponse(
-                subredditId,
+                subreddit.getSubredditId(),
                 subreddit.getSubredditName(),
+                subreddit.getSubredditDescription(),
                 subreddit.getSubredditIcon(),
                 subreddit.getSubredditBanner(),
-                members,
+                subreddit.getDateOfCreation(),
+                memberCount,
                 moderators
         );
     }

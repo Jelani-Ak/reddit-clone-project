@@ -1,4 +1,4 @@
-package com.jelaniak.redditcloneproject.dto.response;
+package com.jelaniak.redditcloneproject.dto.response.subreddit;
 
 import org.bson.types.ObjectId;
 

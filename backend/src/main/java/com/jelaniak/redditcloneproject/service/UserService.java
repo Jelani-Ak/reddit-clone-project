@@ -8,6 +8,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
+import java.util.List;
+
 @Service
 public class UserService {
 
@@ -27,6 +30,10 @@ public class UserService {
                 .orElseThrow(() -> new UserNotFoundException("User by Id: '" + userId + "' was not found"));
 
         return user;
+    }
+
+    public List<User> findAllByUserIds(Collection<ObjectId> userIds) {
+        return userRepository.findAllByUserIdIn(userIds);
     }
 
     public boolean existsByUserId(ObjectId userId) {

@@ -23,12 +23,6 @@ public class CustomUserDetailsService implements UserDetailsService {
                         "User not found: " + username
                 ));
 
-        return org.springframework.security.core.userdetails.User
-                .withUsername(user.getUsername())
-                .password(user.getPassword())
-                .roles(user.getGlobalRole().name())
-                .accountLocked(user.isLocked())
-                .disabled(!user.isEnabled())
-                .build();
+        return new CustomUserDetails(user);
     }
 }

@@ -16,6 +16,11 @@ public interface SubredditMembershipRepository extends MongoRepository<Subreddit
 
     List<SubredditMembership> findBySubredditId(ObjectId subredditId);
 
+    List<SubredditMembership> findBySubredditIdAndSubredditRoleIn(
+            ObjectId subredditId,
+            Collection<SubredditRole> roles
+    );
+
     Optional<SubredditMembership> findBySubredditIdAndUserId(ObjectId subredditId, ObjectId userId);
 
     boolean existsByUserIdAndSubredditId(ObjectId userId, ObjectId subredditId);
@@ -25,4 +30,6 @@ public interface SubredditMembershipRepository extends MongoRepository<Subreddit
             ObjectId userId,
             Collection<SubredditRole> roles
     );
+
+    long countBySubredditId(ObjectId subredditId);
 }

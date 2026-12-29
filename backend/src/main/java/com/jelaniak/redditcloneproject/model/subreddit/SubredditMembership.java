@@ -27,7 +27,6 @@ public class SubredditMembership {
     private SubredditRole subredditRole;
 
     @CreatedDate
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime dateJoined;
     //</editor-fold>
 

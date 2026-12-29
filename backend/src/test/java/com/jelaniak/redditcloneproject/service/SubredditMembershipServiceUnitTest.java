@@ -1,9 +1,9 @@
 package com.jelaniak.redditcloneproject.service;
 
-import com.jelaniak.redditcloneproject.dto.request.SubredditMemberRequest;
-import com.jelaniak.redditcloneproject.dto.request.TransferOwnershipRequest;
-import com.jelaniak.redditcloneproject.dto.response.SubredditMemberResponse;
-import com.jelaniak.redditcloneproject.dto.response.TransferOwnershipResponse;
+import com.jelaniak.redditcloneproject.dto.request.subreddit.SubredditMemberRequest;
+import com.jelaniak.redditcloneproject.dto.request.subreddit.TransferOwnershipRequest;
+import com.jelaniak.redditcloneproject.dto.response.subreddit.SubredditMemberResponse;
+import com.jelaniak.redditcloneproject.dto.response.subreddit.TransferOwnershipResponse;
 import com.jelaniak.redditcloneproject.exception.subreddit.InsufficientPermissionsException;
 import com.jelaniak.redditcloneproject.exception.subreddit.OwnershipTransferRequiredException;
 import com.jelaniak.redditcloneproject.exception.subreddit.SubredditMembershipNotFoundException;
@@ -42,8 +42,10 @@ class SubredditMembershipServiceUnitTest {
             "SUBREDDIT_USER, SUBREDDIT_MODERATOR, 'You are not permitted to change roles'",
             "SUBREDDIT_USER, SUBREDDIT_ADMIN, 'You are not permitted to change roles'",
             "SUBREDDIT_USER, SUBREDDIT_OWNER, 'You are not permitted to change roles'",
+
             "SUBREDDIT_MODERATOR, SUBREDDIT_ADMIN, 'You are not permitted to assign this role'",
             "SUBREDDIT_MODERATOR, SUBREDDIT_OWNER, 'You are not permitted to assign this role'",
+
             "SUBREDDIT_ADMIN, SUBREDDIT_OWNER, 'You are not permitted to assign this role'"
     })
     void updateMemberRole_shouldThrowException_whenActorAssignsRoleWithInsufficientPermissions(
@@ -143,6 +145,7 @@ class SubredditMembershipServiceUnitTest {
     @ParameterizedTest
     @CsvSource({
             "SUBREDDIT_MODERATOR, SUBREDDIT_USER",
+
             "SUBREDDIT_ADMIN, SUBREDDIT_USER",
             "SUBREDDIT_ADMIN, SUBREDDIT_MODERATOR"
     })
@@ -180,7 +183,9 @@ class SubredditMembershipServiceUnitTest {
     @ParameterizedTest
     @CsvSource({
             "SUBREDDIT_OWNER, SUBREDDIT_USER",
+
             "SUBREDDIT_OWNER, SUBREDDIT_MODERATOR",
+
             "SUBREDDIT_OWNER, SUBREDDIT_ADMIN"
     })
     void updateMemberRole_shouldThrowException_whenOwnerDemotesThemself(
@@ -224,7 +229,9 @@ class SubredditMembershipServiceUnitTest {
             value = SubredditRole.class,
             names = {
                     "SUBREDDIT_USER",
+
                     "SUBREDDIT_MODERATOR",
+
                     "SUBREDDIT_ADMIN"
             }
     )
@@ -261,7 +268,9 @@ class SubredditMembershipServiceUnitTest {
             value = SubredditRole.class,
             names = {
                     "SUBREDDIT_USER",
+
                     "SUBREDDIT_MODERATOR",
+
                     "SUBREDDIT_ADMIN"
             }
     )

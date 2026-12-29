@@ -34,7 +34,6 @@ public class User {
     private List<String> profileSocialLinks = new ArrayList<>();
 
     @CreatedDate
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime dateOfCreation;
 
     private Media userAvatar;

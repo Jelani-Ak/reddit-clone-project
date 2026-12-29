@@ -28,7 +28,6 @@ public class SubredditPost {
     private int dislikes;
 
     @CreatedDate
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime dateOfCreation;
 
     // comments - To be queried;

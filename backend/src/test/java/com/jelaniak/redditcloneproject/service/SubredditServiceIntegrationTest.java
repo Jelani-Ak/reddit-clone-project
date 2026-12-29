@@ -1,6 +1,6 @@
 package com.jelaniak.redditcloneproject.service;
 
-import com.jelaniak.redditcloneproject.dto.request.CreateSubredditRequest;
+import com.jelaniak.redditcloneproject.dto.request.subreddit.CreateSubredditRequest;
 import com.jelaniak.redditcloneproject.exception.user.UserNotFoundException;
 import com.jelaniak.redditcloneproject.model.subreddit.SubredditMembership;
 import com.jelaniak.redditcloneproject.repository.SubredditMembershipRepository;

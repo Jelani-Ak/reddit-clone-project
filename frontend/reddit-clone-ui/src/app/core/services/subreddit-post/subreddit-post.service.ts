@@ -50,7 +50,7 @@ export class SubredditPostService {
         },
         title: `TITLE ${index}`,
         content: `CONTENT ${index}`,
-        subredditFlair: {
+        subredditPostFlair: {
           flairName: `SUBREDDIT FLAIR ${index}`,
           flairIcon: undefined,
           flairColour: `#FFFFFF`,

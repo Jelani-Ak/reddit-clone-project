@@ -25,7 +25,6 @@ public class Comment {
     private String content;
 
     @CreatedDate
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime dateOfCreation;
     //</editor-fold>
 

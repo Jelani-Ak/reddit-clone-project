@@ -1,15 +1,20 @@
 package com.jelaniak.redditcloneproject.controller;
 
-import com.jelaniak.redditcloneproject.dto.request.*;
-import com.jelaniak.redditcloneproject.dto.response.*;
+import com.jelaniak.redditcloneproject.dto.request.subreddit.CreateSubredditRequest;
+import com.jelaniak.redditcloneproject.dto.request.subreddit.DeleteSubredditRequest;
+import com.jelaniak.redditcloneproject.dto.request.subreddit.SubredditMemberRequest;
+import com.jelaniak.redditcloneproject.dto.request.subreddit.TransferOwnershipRequest;
+import com.jelaniak.redditcloneproject.dto.response.subreddit.*;
 import com.jelaniak.redditcloneproject.exception.subreddit.*;
 import com.jelaniak.redditcloneproject.exception.user.UserNotFoundException;
+import com.jelaniak.redditcloneproject.security.CustomUserDetails;
 import com.jelaniak.redditcloneproject.service.SubredditMembershipService;
 import com.jelaniak.redditcloneproject.service.SubredditService;
 import org.bson.types.ObjectId;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -47,15 +52,15 @@ public class SubredditController {
     }
 
     @PostMapping("subreddits/{subredditId}/join")
-    public ResponseEntity<JoinSubredditResponse> joinSubreddit(@PathVariable ObjectId subredditId, @RequestBody JoinSubredditRequest request)
+    public ResponseEntity<JoinSubredditResponse> joinSubreddit(@PathVariable ObjectId subredditId, @AuthenticationPrincipal CustomUserDetails principal)
             throws UserNotFoundException, SubredditNotFoundException, SubredditMemberAlreadyExistsException {
-        return new ResponseEntity<>(subredditService.joinSubreddit(subredditId, request.userId()), HttpStatus.OK);
+        return new ResponseEntity<>(subredditService.joinSubreddit(subredditId, principal.getUserId()), HttpStatus.OK);
     }
 
     @PostMapping("subreddits/{subredditId}/leave")
-    public ResponseEntity<LeaveSubredditResponse> leaveSubreddit(@PathVariable ObjectId subredditId, @RequestBody LeaveSubredditRequest request)
+    public ResponseEntity<LeaveSubredditResponse> leaveSubreddit(@PathVariable ObjectId subredditId, @AuthenticationPrincipal CustomUserDetails principal)
             throws UserNotFoundException, SubredditNotFoundException, SubredditMembershipNotFoundException {
-        return new ResponseEntity<>(subredditService.leaveSubreddit(subredditId, request.userId()), HttpStatus.OK);
+        return new ResponseEntity<>(subredditService.leaveSubreddit(subredditId, principal.getUserId()), HttpStatus.OK);
     }
 
     @GetMapping("subreddits")

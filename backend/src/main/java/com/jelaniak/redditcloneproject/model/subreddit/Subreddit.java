@@ -1,6 +1,5 @@
 package com.jelaniak.redditcloneproject.model.subreddit;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.jelaniak.redditcloneproject.model.media.Media;
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.CreatedDate;
@@ -26,9 +25,8 @@ public class Subreddit {
     private Media subredditIcon;
     private Media subredditBanner;
     @CreatedDate
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime dateOfCreation;
-    private Set<SubredditFlair> subredditFlairs = new HashSet<>();
+    private Set<SubredditPostFlair> subredditPostFlairs = new HashSet<>();
     // subredditMembers - To be queried;
     // subredditModerators  - To be queried;
     // redditPosts -  - To be queried;
@@ -42,9 +40,9 @@ public class Subreddit {
         this.subredditIcon = builder.subredditIcon;
         this.subredditBanner = builder.subredditBanner;
 
-        this.subredditFlairs = builder.subredditFlairs == null
+        this.subredditPostFlairs = builder.subredditPostFlairs == null
                 ? new HashSet<>()
-                : new HashSet<>(builder.subredditFlairs);
+                : new HashSet<>(builder.subredditPostFlairs);
     }
 
     //<editor-fold desc="Getters and Setters">
@@ -68,16 +66,16 @@ public class Subreddit {
         this.subredditDescription = subredditDescription;
     }
 
-    public Set<SubredditFlair> getSubredditFlairs() {
-        return Collections.unmodifiableSet(subredditFlairs);
+    public Set<SubredditPostFlair> getSubredditFlairs() {
+        return Collections.unmodifiableSet(subredditPostFlairs);
     }
 
-    public void addSubredditFlair(SubredditFlair flair) {
-        subredditFlairs.add(Objects.requireNonNull(flair));
+    public void addSubredditFlair(SubredditPostFlair flair) {
+        subredditPostFlairs.add(Objects.requireNonNull(flair));
     }
 
-    public void removeSubredditFlair(SubredditFlair flair) {
-        subredditFlairs.remove(flair);
+    public void removeSubredditFlair(SubredditPostFlair flair) {
+        subredditPostFlairs.remove(flair);
     }
 
     public Media getSubredditIcon() {
@@ -126,7 +124,7 @@ public class Subreddit {
                 ", subredditIcon=" + subredditIcon +
                 ", subredditBanner=" + subredditBanner +
                 ", dateOfCreation=" + dateOfCreation +
-                ", subredditFlairs=" + subredditFlairs +
+                ", subredditFlairs=" + subredditPostFlairs +
                 '}';
     }
     //</editor-fold>
@@ -136,7 +134,7 @@ public class Subreddit {
         private String subredditDescription;
         private Media subredditIcon;
         private Media subredditBanner;
-        private Set<SubredditFlair> subredditFlairs;
+        private Set<SubredditPostFlair> subredditPostFlairs;
 
         public Builder subredditName(String subredditName) {
             this.subredditName = subredditName;
@@ -158,8 +156,8 @@ public class Subreddit {
             return this;
         }
 
-        public Builder subredditFlairs(Set<SubredditFlair> subredditFlairs) {
-            this.subredditFlairs = subredditFlairs;
+        public Builder subredditFlairs(Set<SubredditPostFlair> subredditPostFlairs) {
+            this.subredditPostFlairs = subredditPostFlairs;
             return this;
         }
 
@@ -168,7 +166,7 @@ public class Subreddit {
         }
     }
 
-    public static class SubredditFlair {
+    public static class SubredditPostFlair {
 
         //<editor-fold desc="Fields">
         private ObjectId flairId = new ObjectId();
@@ -177,9 +175,9 @@ public class Subreddit {
         private String flairColour;
         //</editor-fold>
 
-        public SubredditFlair() {}
+        public SubredditPostFlair() {}
 
-        private SubredditFlair(Builder builder) {
+        private SubredditPostFlair(Builder builder) {
             this.flairName = builder.flairName;
             this.flairIcon = builder.flairIcon;
             this.flairColour = builder.flairColour;
@@ -218,8 +216,8 @@ public class Subreddit {
         public boolean equals(Object o) {
             if (this == o) return true;
             if (o == null || getClass() != o.getClass()) return false;
-            SubredditFlair subredditFlair = (SubredditFlair) o;
-            return flairId != null && flairId.equals(subredditFlair.flairId);
+            SubredditPostFlair subredditPostFlair = (SubredditPostFlair) o;
+            return flairId != null && flairId.equals(subredditPostFlair.flairId);
         }
 
         @Override
@@ -258,8 +256,8 @@ public class Subreddit {
                 return this;
             }
 
-            public SubredditFlair build() {
-                return new SubredditFlair(this);
+            public SubredditPostFlair build() {
+                return new SubredditPostFlair(this);
             }
         }
     }

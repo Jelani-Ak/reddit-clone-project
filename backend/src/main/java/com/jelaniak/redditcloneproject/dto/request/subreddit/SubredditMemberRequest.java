@@ -1,4 +1,4 @@
-package com.jelaniak.redditcloneproject.dto.request;
+package com.jelaniak.redditcloneproject.dto.request.subreddit;
 
 import com.jelaniak.redditcloneproject.model.subreddit.SubredditRole;
 import org.bson.types.ObjectId;

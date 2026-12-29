@@ -1,9 +1,9 @@
 package com.jelaniak.redditcloneproject.service;
 
-import com.jelaniak.redditcloneproject.dto.request.SubredditMemberRequest;
-import com.jelaniak.redditcloneproject.dto.request.TransferOwnershipRequest;
-import com.jelaniak.redditcloneproject.dto.response.SubredditMemberResponse;
-import com.jelaniak.redditcloneproject.dto.response.TransferOwnershipResponse;
+import com.jelaniak.redditcloneproject.dto.request.subreddit.SubredditMemberRequest;
+import com.jelaniak.redditcloneproject.dto.request.subreddit.TransferOwnershipRequest;
+import com.jelaniak.redditcloneproject.dto.response.subreddit.SubredditMemberResponse;
+import com.jelaniak.redditcloneproject.dto.response.subreddit.TransferOwnershipResponse;
 import com.jelaniak.redditcloneproject.exception.subreddit.InsufficientPermissionsException;
 import com.jelaniak.redditcloneproject.exception.subreddit.OwnershipTransferRequiredException;
 import com.jelaniak.redditcloneproject.exception.subreddit.SubredditMembershipNotFoundException;
@@ -17,8 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Collection;
 import java.util.List;
 
-import static com.jelaniak.redditcloneproject.model.subreddit.SubredditRole.ADMIN_ROLES;
-import static com.jelaniak.redditcloneproject.model.subreddit.SubredditRole.ROLES_BELOW_OWNER;
+import static com.jelaniak.redditcloneproject.model.subreddit.SubredditRole.*;
 
 @Service
 public class SubredditMembershipService {
@@ -32,6 +31,15 @@ public class SubredditMembershipService {
 
     public boolean isMemberOfSubreddit(ObjectId subredditId, ObjectId userId) {
         return subredditMembershipRepository.existsByUserIdAndSubredditId(userId, subredditId);
+    }
+
+    public long countMembers(ObjectId subredditId) {
+        return subredditMembershipRepository.countBySubredditId(subredditId);
+    }
+
+    public List<SubredditMembership> findModerators(ObjectId subredditId) {
+        return subredditMembershipRepository
+                .findBySubredditIdAndSubredditRoleIn(subredditId, MODERATOR_ROLES);
     }
 
     public SubredditMembership findMembership(ObjectId subredditId, ObjectId userId) throws SubredditMembershipNotFoundException {
